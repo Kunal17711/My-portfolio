@@ -37,6 +37,7 @@ test('missing, disabled, mismatched and unapproved live configuration fail close
   const bare=createSupportHandler({environment:{}});assert.equal((await(await bare(new Request(origin+'/api/support/config/'))).json()).enabled,false);
   const approved=fixture({VERCEL_ENV:'production',SUPPORT_PAYMENT_MODE:'live',RAZORPAY_KEY_ID:'rzp_live_123456789012',SUPPORT_LIVE_APPROVED:'true',SUPPORT_TEST_VERIFIED:'true',SUPPORT_POLICIES_APPROVED:'true'});assert.equal(supportConfig(approved.environment).enabled,true);
   assert.equal(supportConfig({...approved.environment,VERCEL_ENV:'preview'}).enabled,false);
+  assert.equal(supportConfig(fixture({VERCEL_ENV:'production'}).environment).enabled,false,'production never offers sandbox checkout');
 });
 
 test('all presets and custom whole-rupee values become trusted integer INR paise',async()=>{

@@ -22,7 +22,8 @@ export function supportConfig(env){
   const configured=['test','live'].includes(mode)&&validLimits&&scopeValid&&(!previousWebhookSecret||previousWebhookSecret.length>=24)&&origin&&keyMatches&&secret.length>=16&&webhookSecret.length>=24&&secret!==webhookSecret&&env.SUPPORT_DATABASE_URL;
   const liveApproved=mode!=='live'||env.VERCEL_ENV==='production'&&[env.SUPPORT_LIVE_APPROVED,env.SUPPORT_TEST_VERIFIED,env.SUPPORT_POLICIES_APPROVED].every(v=>v==='true');
   const ready=Boolean(configured&&liveApproved);
-  return {mode,min:validLimits?min:10,max:validLimits?max:100000,origin,key,secret,webhookSecret,previousWebhookSecret,scope:digest(merchantScope).slice(0,32),ready,enabled:ready&&env.SUPPORT_PAYMENTS_ENABLED==='true'};
+  const publicSandbox=env.VERCEL_ENV==='production'&&mode==='test';
+  return {mode,min:validLimits?min:10,max:validLimits?max:100000,origin,key,secret,webhookSecret,previousWebhookSecret,scope:digest(merchantScope).slice(0,32),ready,enabled:ready&&!publicSandbox&&env.SUPPORT_PAYMENTS_ENABLED==='true'};
 }
 export function amountInPaise(value,config){
   if(typeof value!=='number'||!Number.isSafeInteger(value)||value<config.min||value>config.max||!Number.isSafeInteger(value*100))throw new SupportError(400,'amount',`Choose a whole rupee amount between ₹${config.min} and ₹${config.max}.`);

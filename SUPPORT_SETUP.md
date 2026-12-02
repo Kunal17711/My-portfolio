@@ -32,6 +32,8 @@ Existing `GROQ_API_KEY`, `GROQ_MODEL`, `AI_ENABLED` and `KB_PUBLIC_URL` remain u
 
 In the **existing** Vercel `heyitskunal` project, use Settings → Environment Variables. Configure Preview and Production independently. Use test credentials and an authorized preview origin for Preview; use the production origin and eventual live credentials only in Production. Redeploy after configuration changes. Do not modify billing or disable deployment protection globally.
 
+The production environment refuses test-mode order creation even if an enable flag is accidentally set. Genuine test-mode checkout is available only on the intended local/preview environment. Signed reconciliation and recovery remain available for already-created records when new payments are disabled.
+
 ## Durable payment storage
 
 Live Redis checks returned `PONG` and reported `noeviction`. Isolated concurrent tests confirmed atomic visitor/global quotas. [Upstash documents persistent storage](https://upstash.com/docs/redis/features/durability), but [cache eviction can delete durable keys](https://upstash.com/docs/redis/features/eviction). Administrative backup, redundancy and retention settings of this shared instance could not be verified with its data-plane token. This implementation therefore keeps Redis as the limiter and prepares a PostgreSQL ledger with uniqueness constraints, row locks and atomic event processing.

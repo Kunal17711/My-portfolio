@@ -17,7 +17,7 @@
       "maxDuration": 60,
       "supportsCancellation": true
     },
-    "api/support/[action].js": {
+    "api/support/*.js": {
       "maxDuration": 60
     }
   },

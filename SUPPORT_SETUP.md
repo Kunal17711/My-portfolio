@@ -127,6 +127,8 @@ npm run dev
 
 Build output stays isolated in ignored `public/`. Support assets and module load only for the support route; the small launcher is the only additional homepage artwork. Native music continues during internal support navigation, and canvas transform/focus are restored on return. The support page reuses its own approved styles inside a shadow root, preventing global stylesheet collisions. Direct `/support/` visits render the same content. The native receipt dialog hides its scrollbar while retaining wheel, touch, keyboard scrolling and focus behavior.
 
+Use Node.js 24, pinned to match the existing Vercel project and tested local runtime. Five explicit support API entry points share the same secure handler; the project now has six small functions including the existing assistant. This avoids relying on framework-specific dynamic API routing in the static project. No hosting-plan purchase is required by this function count.
+
 Artwork/typography use the approved prototype. Hero artwork is delivered as responsive 800/1280 AVIF with WebP fallback. The 1,800-circle distress SVG is exported as a static lossless 4× WebP pattern, preserving the same grain without repeated vector paint cost. Local fonts retain the approved glyph shapes; the clock/header font is subset to the characters used by that interface. Original prototype files are retained.
 
 The new launcher was generated with the **built-in imagegen** tool and saved as `assets/support/coffee-launcher.webp` (transparent, 210px, about 14 KB). Final generation prompt:

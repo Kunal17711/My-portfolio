@@ -37,12 +37,15 @@
 <div id="television">
 
     <main id="screen" class="kb-intro-running">
-        <div id="kbIntroScreen" role="region" aria-labelledby="kbIntroQuestion">
+        <div id="kbIntroScreen" role="region" aria-label="Introduction">
             <div class="kb-intro-content">
+                <div class="kb-intro-story"><p id="kbIntroText">H</p></div>
+                <div class="kb-intro-invitation" hidden>
                 <svg class="kb-intro-headphones" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36V29a20 20 0 0 1 40 0v7M12 31h5v21h-5a6 6 0 0 1-6-6v-9a6 6 0 0 1 6-6Zm40 0h-5v21h5a6 6 0 0 0 6-6v-9a6 6 0 0 0-6-6Z"/></svg>
                 <h2 id="kbIntroQuestion">Would you like to listen to my favourite music while exploring my work?</h2>
-                <div class="kb-intro-actions"><button id="kbIntroYes" type="button" disabled>YES</button><button id="kbIntroNo" type="button">NO</button></div>
+                <div class="kb-intro-actions"><button id="kbIntroYes" type="button" disabled>YES</button><button id="kbIntroNo" type="button" disabled>NO</button></div>
                 <p id="kbIntroMessage" role="status"></p>
+                </div>
             </div>
         </div>
         <div id="kbTransition"></div>

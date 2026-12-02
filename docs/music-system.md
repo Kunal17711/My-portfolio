@@ -1,12 +1,20 @@
 # Continuous music
 
 The owner confirmed publication/streaming rights for the three supplied tracks
-and display rights for supplied timed text on 2 December 2026. No timed-text
-files or LEGACY reference could be located. Each track therefore has an empty,
-inactive cue configuration. Music works independently of text availability.
+and display rights on 2 December 2026. The owner then requested automatic song
+captions and restored the original paragraph before the music invitation.
+The supplied songs were transcribed in a one-time server-side preparation step,
+with a second transcription used to check word/timing agreement. Low-confidence
+and instrumental hallucinations are omitted; high-confidence primary words can
+be retained despite a second-pass disagreement. These are partial automatic
+captions, not an official or human-verified lyric transcript. Nothing is transcribed
+in the visitor's browser, and the site's AI backend is unchanged.
 
 `music-controller.js` owns the sole persistent `#audio` element. Its fixed order
-is `audiio1.mp3`, `audiio2.mp3`, `audio3.mp3`, then the first track again. YES
+is `audiio1.mp3`, `audiio2.mp3`, `audio3.mp3`, then the first track again. The
+original green CRT paragraph types using one Text node, then fades into the
+headphones invitation. Escape skips the paragraph; a second Escape chooses NO.
+YES
 invokes native play inside the visitor's click; NO leaves the element without a
 source. A saved volume is restored, but a saved preference never bypasses consent.
 Native buffering downloads only the current song. On a known fast connection,
@@ -30,7 +38,9 @@ unapproved, malformed or mismatched configurations stay inactive.
 
 The player reads the native audio clock on `timeupdate`/seek. Binary search
 selects a cue. At most two word elements are reused behind the project cards;
-text changes only at cue changes. No animation loop or audio analyser is used.
+text changes only at cue changes. The owner's later caption request uses a
+readable shaded caption treatment above the floating canvas, with pointer events
+disabled so dragging and pinch gestures pass through. No animation loop or audio analyser is used.
 Internal pages, the assistant and hidden tabs suspend text selection. Returning
 resynchronizes with the current media position. The build hashes cue files and
 all three audio assets with their final bytes.

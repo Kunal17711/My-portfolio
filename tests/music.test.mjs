@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {createMusicController,MUSIC_TRACKS,approvedCues,cueAt} from '../music-controller.js';
 
 class FakeAudio extends EventTarget {
@@ -80,4 +81,14 @@ test('only explicit, valid, track-specific approved text can be synchronized',()
     assert.deepEqual(approvedCues({...data,approved:false},'audio1'),[]);assert.deepEqual(approvedCues(data,'audio2'),[]);
     assert.deepEqual(approvedCues({...data,cues:[...data.cues,{start:3,end:5,text:'overlap'}]},'audio1'),[]);
     assert.deepEqual(approvedCues({...data,cues:[{start:NaN,end:1,text:'bad'}]},'audio1'),[]);
+});
+
+test('all shipped caption files are active, valid and within their actual song duration',()=>{
+    const durations=[220.19483,158.04,243.229025];
+    for(const [index,track] of MUSIC_TRACKS.entries()){
+        const data=JSON.parse(fs.readFileSync(new URL('..'+track.cues,import.meta.url),'utf8'));
+        const cues=approvedCues(data,track.id);
+        assert.ok(cues.length>0,track.id);assert.equal(cues.length,data.cues.length,track.id);
+        assert.ok(cues.every(cue=>cue.end<=durations[index]),track.id);
+    }
 });

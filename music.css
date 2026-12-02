@@ -266,17 +266,20 @@
 
 }
 
-/* Inactive cue files create no DOM. Two reused words cross-fade behind cards. */
+/* Two reused caption elements follow the native audio clock. */
 #viewport { isolation:isolate; }
 #world { z-index:1; }
-#kbMusicTypography { position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:layout paint style; }
-#kbMusicTypography span { position:absolute;inset:12% 4%;display:grid;place-items:center;text-align:center;font-family:Outfit,Arial,sans-serif;font-weight:900;font-size:clamp(54px,15vw,216px);line-height:.88;letter-spacing:-.055em;text-transform:uppercase;color:#2e0612;text-shadow:0 2px 0 #ffb0b01f,0 14px 22px #27041045;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .5s ease,transform .7s ease;overflow-wrap:anywhere; }
-#kbMusicTypography span.is-current { opacity:1;transform:translateY(0) scale(1); }
+#kbMusicTypography { position:absolute;inset:0;z-index:35;pointer-events:none;overflow:hidden;contain:layout paint style; }
+#kbMusicTypography span { position:absolute;left:50%;bottom:15%;width:max-content;max-width:min(82%,820px);padding:10px 18px;border-radius:14px;text-align:center;font-family:Outfit,Arial,sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,30px);line-height:1.25;letter-spacing:-.02em;color:#fff;background:#14060dcc;text-shadow:0 2px 6px #000;opacity:0;transform:translateX(-50%) translateY(8px);transition:opacity .22s ease,transform .3s ease;overflow-wrap:break-word; }
+#kbMusicTypography span.is-current { opacity:1;transform:translateX(-50%) translateY(0); }
 #screen.kb-intro-running #kbMusicTypography,
 #screen.kb-page-open #kbMusicTypography,
 #screen.kb-content-inactive #kbMusicTypography,
 html.kb-ai-active #kbMusicTypography { visibility:hidden; }
-@media(prefers-reduced-motion:reduce) { #kbMusicTypography span{transition:none;transform:none} }
+#kbMusicTypography span { font-family:Outfit,Arial,sans-serif !important;font-weight:700 !important; }
+@media(max-width:700px) { #kbMusicTypography span{bottom:30%;max-width:84%;padding:9px 13px;font-size:18px} }
+@media(max-height:520px) { #kbMusicTypography span{bottom:35%;font-size:17px;padding:6px 12px} }
+@media(prefers-reduced-motion:reduce) { #kbMusicTypography span{transition:none} }
 
 #kbMusicDock button:focus-visible {
 

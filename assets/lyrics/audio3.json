@@ -1,1 +1,83 @@
-{"version":1,"trackId":"audio3","approved":false,"cues":[]}
+{
+  "version": 1,
+  "trackId": "audio3",
+  "approved": true,
+  "source": "automatic transcription of owner-supplied licensed audio; confidence filtering and second-pass timing checks; uncertain portions omitted",
+  "cues": [
+    {
+      "start": 60,
+      "end": 62.607,
+      "text": "We were meant to be"
+    },
+    {
+      "start": 63.587,
+      "end": 67.087,
+      "text": "Dancing in the moonlight"
+    },
+    {
+      "start": 68.347,
+      "end": 71.547,
+      "text": "Gazing at the stars so bright"
+    },
+    {
+      "start": 72.327,
+      "end": 75.087,
+      "text": "Holding you until the sunrise"
+    },
+    {
+      "start": 75.607,
+      "end": 78.787,
+      "text": "Sleeping until the midnight"
+    },
+    {
+      "start": 80.327,
+      "end": 81.627,
+      "text": "Get up on the"
+    },
+    {
+      "start": 112.247,
+      "end": 115.787,
+      "text": "Every time when I look in your eyes"
+    },
+    {
+      "start": 116.107,
+      "end": 118.907,
+      "text": "I smile with pride, happy that you were"
+    },
+    {
+      "start": 120.527,
+      "end": 123.695,
+      "text": "Joy and love, your love is true, I"
+    },
+    {
+      "start": 123.695,
+      "end": 126.215,
+      "text": "know You are the best thing that has"
+    },
+    {
+      "start": 126.215,
+      "end": 127.155,
+      "text": "happened to me,"
+    },
+    {
+      "start": 127.155,
+      "end": 130.855,
+      "text": "Get up on the floor, dancing"
+    },
+    {
+      "start": 130.855,
+      "end": 131.735,
+      "text": "on the"
+    },
+    {
+      "start": 136.295,
+      "end": 139.235,
+      "text": "Get up on the floor, dancing to the"
+    },
+    {
+      "start": 140.235,
+      "end": 143.375,
+      "text": "Get up on the floor, dancing"
+    }
+  ]
+}

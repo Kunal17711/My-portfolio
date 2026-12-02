@@ -80,11 +80,11 @@ export function createMusicController(audio, options = {}) {
         if (next === activeCue) return;
         if (next === -1) { clearTypography(); return; }
         if (!typography) {
-            const viewport=doc.getElementById('viewport');
-            if (!viewport) return;
+            const screen=doc.getElementById('screen');
+            if (!screen) return;
             typography=doc.createElement('div');typography.id='kbMusicTypography';typography.setAttribute('aria-hidden','true');
             words=[doc.createElement('span'),doc.createElement('span')];
-            typography.append(...words);viewport.prepend(typography);
+            typography.append(...words);screen.append(typography);
         }
         words[front].classList.remove('is-current');front=1-front;
         words[front].textContent=cues[next].text;

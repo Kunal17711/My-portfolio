@@ -13,10 +13,44 @@ export function approvedCues(data, trackId) {
     for (const cue of data.cues) {
         if (!Number.isFinite(cue.start) || !Number.isFinite(cue.end) || cue.start < previousEnd || cue.end <= cue.start ||
             typeof cue.text !== 'string' || !cue.text.trim() || cue.text.length > 180) return [];
-        result.push(Object.freeze({start:cue.start,end:cue.end,text:cue.text.trim()}));
+        const row={start:cue.start,end:cue.end,text:cue.text.trim()};
+        // Optional word estimates come from the supplied audio's existing ASR
+        // preparation. Never divide a line into guessed word timestamps.
+        if(Array.isArray(cue.words) && cue.words.length>0 && cue.words.length<=64){
+            let prior=-1;
+            const valid=cue.words.every(word=>{
+                const ok=Number.isFinite(word.start)&&Number.isFinite(word.end)&&word.end>word.start&&word.start>=prior&&
+                    word.start>=Math.max(0,cue.start-.16)&&word.end<=cue.end+.16&&typeof word.text==='string'&&word.text.trim()&&word.text.length<=80;
+                prior=word.start;return ok;
+            });
+            const phrase=cue.words.map(word=>word.text).join(' ').replace(/\s+([,.!?])/g,'$1');
+            if(valid && phrase===row.text)row.words=cue.words.map(word=>Object.freeze({start:word.start,end:word.end,text:word.text.trim()}));
+        }
+        result.push(Object.freeze(row));
         previousEnd = cue.end;
     }
     return result;
+}
+
+export function visualCuesFor(lines) {
+    const visual=[];
+    for(const [lineIndex,line]of lines.entries()){
+        if(!line.words){visual.push({...line,lineIndex,wordTimed:false});continue;}
+        for(let index=0;index<line.words.length;index++){
+            const group=[line.words[index]],next=line.words[index+1];
+            if(next && next.start-group[0].end<=.4 && group[0].text.length+next.text.length+1<=14){group.push(next);index++;}
+            const start=Math.max(line.start,group[0].start),end=Math.min(line.end,group.at(-1).end);
+            if(end>start)visual.push({start,end,text:group.map(word=>word.text).join(' '),lineIndex,wordTimed:true});
+        }
+    }
+    for(let index=0;index<visual.length-1;index++)visual[index].end=Math.min(visual[index].end,visual[index+1].start);
+    return visual.filter(cue=>cue.end>cue.start).map((cue,ordinal)=>Object.freeze({...cue,ordinal}));
+}
+
+function nextCueAfter(cues,seconds){
+    let low=0,high=cues.length;
+    while(low<high){const middle=(low+high)>>>1;if(cues[middle].start<=seconds)low=middle+1;else high=middle;}
+    return low;
 }
 
 export function cueAt(cues, seconds) {
@@ -42,7 +76,7 @@ export function createMusicController(audio, options = {}) {
     const subscribers = new Set(), holds = new Set(), failed = new Set(), cueCache = new Map();
     let index = 0, enabled = false, intent = false, disposed = false, generation = 0;
     let status = '', cues = [], activeCue = -1, cueRequest, preparation, preparedIndex = -1;
-    let typography, words = [], front = 0, observer;
+    let typography, typographyRequest, typographyFailed=false, observer, syncTimer, lastSyncClock=-1, buffering=false;
     const listeners = [];
     audio.loop = false;
     audio.preload = 'none';
@@ -65,35 +99,46 @@ export function createMusicController(audio, options = {}) {
     }
     function notify() { const snapshot=getState(); for(const callback of subscribers) callback(snapshot); }
     function clearTypography() {
+        clearTimeout(syncTimer);syncTimer=undefined;
         activeCue = -1;
-        for (const word of words) word.classList.remove('is-current');
+        typography?.hide();
     }
     function visible() {
         const screen=doc?.getElementById('screen');
-        return !doc?.hidden && enabled && !audio.paused && !holds.size && screen &&
+        return !doc?.hidden && enabled && !audio.paused && !holds.size && !buffering && screen &&
             !screen.matches('.kb-intro-running,.kb-page-open,.kb-content-inactive,.off') &&
             !doc.documentElement.classList.contains('kb-ai-active') && (win?.location.pathname || '/') === '/';
     }
-    function synchronizeTypography() {
-        if (!cues.length || !visible()) { if(activeCue !== -1) clearTypography(); return; }
-        const next = cueAt(cues,audio.currentTime);
-        if (next === activeCue) return;
-        if (next === -1) { clearTypography(); return; }
-        if (!typography) {
-            const screen=doc.getElementById('screen');
-            if (!screen) return;
-            typography=doc.createElement('div');typography.id='kbMusicTypography';typography.setAttribute('aria-hidden','true');
-            words=[doc.createElement('span'),doc.createElement('span')];
-            typography.append(...words);screen.append(typography);
+    function prepareTypography(){
+        if(typography || typographyRequest || typographyFailed || !cues.length || !enabled || !doc || !win)return;
+        typographyRequest=import('/assets/js/cinematic-lyrics.js').then(module=>{
+            if(disposed || !enabled)return null;
+            return module.createCinematicLyrics({document:doc,window:win});
+        }).then(presentation=>{
+            if(!presentation){if(enabled)typographyFailed=true;return;}
+            if(disposed){presentation.dispose();return;}
+            typography=presentation;synchronizeTypography();
+        }).catch(()=>{typographyFailed=true;}).finally(()=>{typographyRequest=undefined;});
+    }
+    function synchronizeTypography(timerTick=false) {
+        clearTimeout(syncTimer);syncTimer=undefined;
+        if (!cues.length || !visible()) { clearTypography();return; }
+        if(!typography){prepareTypography();return;}
+        const seconds=audio.currentTime,next=cueAt(cues,seconds),progressed=seconds!==lastSyncClock;lastSyncClock=seconds;
+        if(next!==activeCue){
+            if(next===-1){typography.leave();activeCue=-1;}else{typography.show(cues[next],seconds,index);activeCue=next;}
         }
-        words[front].classList.remove('is-current');front=1-front;
-        words[front].textContent=cues[next].text;
-        words[front].classList.add('is-current');activeCue=next;
+        // One short-lived boundary timeout supplements native timeupdate. Each
+        // callback rereads currentTime; a stalled clock never spins a timer.
+        if(timerTick===true&&!progressed)return;
+        const upcoming=next>=0?cues[next].end:cues[nextCueAfter(cues,seconds)]?.start;
+        const remaining=(upcoming-seconds)/(audio.playbackRate||1);
+        if(remaining>0&&remaining<=.8)syncTimer=setTimeout(()=>synchronizeTypography(true),Math.max(40,remaining*1000));
     }
     async function loadCues() {
         cueRequest?.abort();cues=[];clearTypography();
         const track=tracks[index];
-        if (cueCache.has(track.id)) { cues=cueCache.get(track.id);synchronizeTypography();return; }
+        if (cueCache.has(track.id)) { cues=cueCache.get(track.id);prepareTypography();synchronizeTypography();return; }
         if (!fetcher || !track.cues) return;
         const request=new AbortController();cueRequest=request;
         try {
@@ -103,8 +148,8 @@ export function createMusicController(audio, options = {}) {
             if(length>256000)return;
             const data=await response.json();
             if(request.signal.aborted || disposed)return;
-            const approved=approvedCues(data,track.id);cueCache.set(track.id,approved);
-            if(tracks[index].id===track.id){cues=approved;synchronizeTypography();}
+            const approved=visualCuesFor(approvedCues(data,track.id));cueCache.set(track.id,approved);
+            if(tracks[index].id===track.id){cues=approved;prepareTypography();synchronizeTypography();}
         } catch { /* Missing or unapproved text never prevents music playback. */ }
         finally { if(cueRequest===request)cueRequest=undefined; }
     }
@@ -127,7 +172,7 @@ export function createMusicController(audio, options = {}) {
         finally {clearTimeout(timeout);if(preparation===request)preparation=undefined;}
     }
     function selectTrack(next) {
-        generation++;cancelPreparation();preparedIndex=-1;
+        generation++;cancelPreparation();preparedIndex=-1;buffering=true;lastSyncClock=-1;
         index=(next%tracks.length+tracks.length)%tracks.length;
         audio.pause();audio.loop=false;audio.preload='auto';audio.src=tracks[index].src;audio.load();
         status='';void loadCues();notify();
@@ -161,7 +206,7 @@ export function createMusicController(audio, options = {}) {
     }
     function play() {
         if(disposed)return Promise.resolve(false);
-        enabled=true;intent=true;failed.clear();status='';muteVideo();
+        enabled=true;intent=true;failed.clear();status='';typographyFailed=false;muteVideo();
         if(!audio.getAttribute('src'))selectTrack(index);
         else if(audio.ended)selectTrack((index+1)%tracks.length);
         else if(audio.error)selectTrack(index);
@@ -181,12 +226,15 @@ export function createMusicController(audio, options = {}) {
     function suspend(reason) { if(disposed)return;holds.add(reason);generation++;audio.pause();cancelPreparation();clearTypography();notify(); }
     function resume(reason) { holds.delete(reason);notify();return start(); }
     function setVolume(value) { if(!Number.isFinite(value))return;audio.volume=Math.min(1,Math.max(0,value));savePreference(); }
-    function seek(seconds) { if(Number.isFinite(seconds)&&Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,Math.max(0,seconds));synchronizeTypography(); }
+    function seek(seconds) { clearTypography();if(Number.isFinite(seconds)&&Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,Math.max(0,seconds));synchronizeTypography(); }
     function onEnded() {if(disposed || !audio.ended || !enabled || !intent || holds.size)return;failed.clear();selectTrack(index+1);void start();}
     function onError() {if(audio.error)void playbackFailure(audio.error,generation);}
     function onTime() {if(!disposed){synchronizeTypography();void prepareNext();}}
     listen(audio,'ended',onEnded);listen(audio,'error',onError);
-    for(const type of ['play','playing','pause','loadedmetadata','volumechange'])listen(audio,type,()=>{synchronizeTypography();notify();});
+    listen(audio,'playing',()=>{buffering=false;synchronizeTypography();notify();});
+    listen(audio,'waiting',()=>{buffering=true;clearTypography();});
+    listen(audio,'ratechange',synchronizeTypography);
+    for(const type of ['play','pause','loadedmetadata','volumechange'])listen(audio,type,()=>{synchronizeTypography();notify();});
     listen(audio,'timeupdate',onTime);listen(audio,'seeked',synchronizeTypography);
     listen(doc,'visibilitychange',synchronizeTypography);listen(win,'popstate',synchronizeTypography);
     listen(win,'kb:navigation',synchronizeTypography);
@@ -195,7 +243,7 @@ export function createMusicController(audio, options = {}) {
     if(mediaSession)for(const [action,handler] of Object.entries({play,pause,nexttrack:()=>step(1),previoustrack:()=>step(-1),seekto:event=>seek(event.seekTime)}))try{mediaSession.setActionHandler(action,handler);}catch{}
     function dispose() {
         if(disposed)return;pause();disposed=true;cueRequest?.abort();observer?.disconnect();
-        for(const remove of listeners)remove();subscribers.clear();cueCache.clear();typography?.remove();
+        for(const remove of listeners)remove();subscribers.clear();cueCache.clear();typography?.dispose();
         if(mediaSession)for(const action of ['play','pause','nexttrack','previoustrack','seekto'])try{mediaSession.setActionHandler(action,null);}catch{}
     }
     return Object.freeze({play,pause,disable,next:()=>step(1),previous:()=>step(-1),setVolume,seek,suspend,resume,getState,

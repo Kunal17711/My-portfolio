@@ -30,7 +30,7 @@ function copyFolder(relative,filter){
   }
 }
 for(const folder of staticFolders)copyFolder(folder,file=>file.endsWith(`${path.sep}index.html`));
-copyFolder('assets',file=>safeAsset.test(file)||/assets[\\/]lyrics[\\/]audio[123]\.json$/.test(file)||file.endsWith(`${path.sep}ai-assistant.js`)||file.endsWith(`${path.sep}ai-orb.js`)||file.endsWith(`${path.sep}ai-assistant.css`));
+copyFolder('assets',file=>safeAsset.test(file)||/assets[\\/]lyrics[\\/]audio[123]\.json$/.test(file)||file.endsWith(`${path.sep}Archivo-Black-OFL.txt`)||file.endsWith(`${path.sep}cinematic-lyrics.js`)||file.endsWith(`${path.sep}ai-assistant.js`)||file.endsWith(`${path.sep}ai-orb.js`)||file.endsWith(`${path.sep}ai-assistant.css`));
 async function optimizeAssets(directory){
   for(const item of fs.readdirSync(directory,{withFileTypes:true})){
     const full=path.join(directory,item.name);

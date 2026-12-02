@@ -1,0 +1,75 @@
+@font-face {
+    font-family:CinematicDisplay;
+    src:url('/assets/fonts/ArchivoBlack.woff2') format('woff2');
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+}
+
+/* #screen already isolates and clips the scene. These two levels sit below
+   the existing CRT glass (20), scanlines (21), vignette (23) and controls. */
+#screen > #viewport { z-index:4;isolation:isolate; }
+.cinematic-lyrics-layer {
+    position:absolute;inset:0;z-index:3;overflow:hidden;isolation:isolate;
+    container-type:size;contain:layout paint style;pointer-events:none;user-select:none;
+}
+.cinematic-lyrics-layer[hidden] { display:none; }
+#screen .cinematic-lyrics-word {
+    --lyric-x:50%;--lyric-y:48%;--lyric-rotation:0deg;
+    position:absolute;left:var(--lyric-x);top:var(--lyric-y);width:90%;max-width:100%;
+    margin:0;padding:0;border:0;border-radius:0;
+    font-family:CinematicDisplay,Impact,'Arial Black',sans-serif !important;
+    font-weight:400 !important;font-style:normal;font-synthesis:none;
+    font-size:clamp(140px,14cqw,260px);line-height:.9;letter-spacing:-.025em;
+    text-transform:uppercase;text-align:center;text-wrap:balance;overflow-wrap:anywhere;
+    color:#96978c !important;background:none;text-shadow:none;box-shadow:none;filter:none;
+    opacity:0;pointer-events:none;
+    transform:translate(-50%,-50%) rotate(var(--lyric-rotation)) translate3d(0,18px,0) scale(.98);
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+    #screen .cinematic-lyrics-word {
+        background-image:linear-gradient(165deg,#b9b8ae 0%,#85867d 48%,#42443f 100%);
+        background-clip:text;-webkit-background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent;
+    }
+}
+#screen .cinematic-lyrics-word.is-active {
+    opacity:.32;
+    transform:translate(-50%,-50%) rotate(var(--lyric-rotation)) translate3d(0,0,0) scale(1.01);
+    animation:cinematicLyricEnter var(--lyric-transition,350ms) cubic-bezier(.16,1,.3,1) both;
+}
+#screen .cinematic-lyrics-word.is-outgoing { animation:cinematicLyricExit var(--lyric-transition,250ms) ease-out both; }
+@keyframes cinematicLyricEnter {
+    from{opacity:0;transform:translate(-50%,-50%) rotate(var(--lyric-rotation)) translate3d(0,18px,0) scale(.98)}
+    to{opacity:.32;transform:translate(-50%,-50%) rotate(var(--lyric-rotation)) translate3d(0,0,0) scale(1.01)}
+}
+@keyframes cinematicLyricExit {
+    from{opacity:.32;transform:translate(-50%,-50%) rotate(var(--lyric-rotation)) translate3d(0,0,0) scale(1.01)}
+    to{opacity:0;transform:translate(-50%,-50%) rotate(var(--lyric-rotation)) translate3d(0,-14px,0) scale(.99)}
+}
+#screen .composition-left { --lyric-x:35%;--lyric-y:44%;width:66%;text-align:left; }
+#screen .composition-right { --lyric-x:65%;--lyric-y:56%;width:66%;text-align:right; }
+#screen .composition-full { --lyric-y:51%;width:94%;font-size:clamp(140px,14cqw,260px);letter-spacing:-.02em; }
+#screen .composition-editorial { --lyric-x:22%;--lyric-y:49%;--lyric-rotation:-90deg;width:80cqh;font-size:clamp(140px,12cqw,220px); }
+#screen .cinematic-lyrics-word.is-line { font-size:clamp(60px,10cqw,180px); }
+#screen.kb-intro-running .cinematic-lyrics-layer,
+#screen.kb-page-open .cinematic-lyrics-layer,
+#screen.kb-content-inactive .cinematic-lyrics-layer,
+#screen.off .cinematic-lyrics-layer,
+html.kb-ai-active .cinematic-lyrics-layer { visibility:hidden; }
+@media(max-width:800px) {
+    #screen .cinematic-lyrics-word { --lyric-y:33%;font-size:clamp(60px,20cqw,120px); }
+    #screen .composition-left { --lyric-x:44%;--lyric-y:38%;width:86%; }
+    #screen .composition-right { --lyric-x:56%;--lyric-y:62%;width:86%; }
+    #screen .composition-full { --lyric-y:36%; }
+    #screen .composition-editorial { --lyric-x:22%;--lyric-y:50%;width:82cqh;font-size:clamp(60px,18cqw,110px); }
+    #screen .cinematic-lyrics-word.is-line { --lyric-x:50%;--lyric-y:50%;--lyric-rotation:-90deg;width:84cqh;font-size:60px;text-align:center; }
+}
+@media(max-height:520px) {
+    #screen .cinematic-lyrics-word { --lyric-y:30%;font-size:clamp(80px,13cqw,140px); }
+    #screen .composition-editorial { --lyric-x:50%;--lyric-rotation:0deg;width:90%; }
+    #screen .cinematic-lyrics-word.is-line { --lyric-rotation:0deg;width:92%;font-size:60px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    #screen .cinematic-lyrics-word { animation:none !important;transition:none;transform:translate(-50%,-50%) rotate(var(--lyric-rotation)); }
+    #screen .cinematic-lyrics-word.is-active { transform:translate(-50%,-50%) rotate(var(--lyric-rotation)); }
+}

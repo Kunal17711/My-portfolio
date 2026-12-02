@@ -7,7 +7,7 @@
     "dev": "node scripts/dev-server.mjs",
     "test:ai": "node --test tests/assistant.test.mjs",
     "test:build": "node --test tests/build.test.mjs",
-    "test:music": "node --test tests/music.test.mjs"
+    "test:music": "node --test tests/music.test.mjs tests/cinematic-lyrics.test.mjs"
   },
   "engines": {
     "node": ">=20"

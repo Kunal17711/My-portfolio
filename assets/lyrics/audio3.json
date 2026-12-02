@@ -3,81 +3,537 @@
   "trackId": "audio3",
   "approved": true,
   "source": "automatic transcription of owner-supplied licensed audio; confidence filtering and second-pass timing checks; uncertain portions omitted",
+  "wordTimingSource": "Existing ASR word timestamp estimates from the supplied audio; no interpolated word timings",
   "cues": [
     {
       "start": 60,
       "end": 62.607,
-      "text": "We were meant to be"
+      "text": "We were meant to be",
+      "words": [
+        {
+          "start": 60,
+          "end": 60.64,
+          "text": "We"
+        },
+        {
+          "start": 60.64,
+          "end": 61.44,
+          "text": "were"
+        },
+        {
+          "start": 61.427,
+          "end": 61.807,
+          "text": "meant"
+        },
+        {
+          "start": 61.807,
+          "end": 62.047,
+          "text": "to"
+        },
+        {
+          "start": 62.047,
+          "end": 62.487,
+          "text": "be"
+        }
+      ]
     },
     {
       "start": 63.587,
       "end": 67.087,
-      "text": "Dancing in the moonlight"
+      "text": "Dancing in the moonlight",
+      "words": [
+        {
+          "start": 63.587,
+          "end": 64.807,
+          "text": "Dancing"
+        },
+        {
+          "start": 64.807,
+          "end": 65.787,
+          "text": "in"
+        },
+        {
+          "start": 65.787,
+          "end": 66.027,
+          "text": "the"
+        },
+        {
+          "start": 66.027,
+          "end": 66.967,
+          "text": "moonlight"
+        }
+      ]
     },
     {
       "start": 68.347,
       "end": 71.547,
-      "text": "Gazing at the stars so bright"
+      "text": "Gazing at the stars so bright",
+      "words": [
+        {
+          "start": 68.347,
+          "end": 68.947,
+          "text": "Gazing"
+        },
+        {
+          "start": 68.947,
+          "end": 69.807,
+          "text": "at"
+        },
+        {
+          "start": 69.807,
+          "end": 70.087,
+          "text": "the"
+        },
+        {
+          "start": 70.087,
+          "end": 70.467,
+          "text": "stars"
+        },
+        {
+          "start": 70.467,
+          "end": 71.027,
+          "text": "so"
+        },
+        {
+          "start": 71.027,
+          "end": 71.427,
+          "text": "bright"
+        }
+      ]
     },
     {
       "start": 72.327,
       "end": 75.087,
-      "text": "Holding you until the sunrise"
+      "text": "Holding you until the sunrise",
+      "words": [
+        {
+          "start": 72.327,
+          "end": 73.007,
+          "text": "Holding"
+        },
+        {
+          "start": 73.007,
+          "end": 73.327,
+          "text": "you"
+        },
+        {
+          "start": 73.327,
+          "end": 73.727,
+          "text": "until"
+        },
+        {
+          "start": 73.727,
+          "end": 74.067,
+          "text": "the"
+        },
+        {
+          "start": 74.067,
+          "end": 74.967,
+          "text": "sunrise"
+        }
+      ]
     },
     {
       "start": 75.607,
       "end": 78.787,
-      "text": "Sleeping until the midnight"
+      "text": "Sleeping until the midnight",
+      "words": [
+        {
+          "start": 75.607,
+          "end": 76.767,
+          "text": "Sleeping"
+        },
+        {
+          "start": 76.767,
+          "end": 77.847,
+          "text": "until"
+        },
+        {
+          "start": 77.847,
+          "end": 78.047,
+          "text": "the"
+        },
+        {
+          "start": 78.047,
+          "end": 78.667,
+          "text": "midnight"
+        }
+      ]
     },
     {
       "start": 80.327,
       "end": 81.627,
-      "text": "Get up on the"
+      "text": "Get up on the",
+      "words": [
+        {
+          "start": 80.327,
+          "end": 80.587,
+          "text": "Get"
+        },
+        {
+          "start": 80.587,
+          "end": 80.967,
+          "text": "up"
+        },
+        {
+          "start": 80.967,
+          "end": 81.327,
+          "text": "on"
+        },
+        {
+          "start": 81.327,
+          "end": 81.507,
+          "text": "the"
+        }
+      ]
     },
     {
       "start": 112.247,
       "end": 115.787,
-      "text": "Every time when I look in your eyes"
+      "text": "Every time when I look in your eyes",
+      "words": [
+        {
+          "start": 112.247,
+          "end": 112.847,
+          "text": "Every"
+        },
+        {
+          "start": 112.847,
+          "end": 113.487,
+          "text": "time"
+        },
+        {
+          "start": 113.487,
+          "end": 113.847,
+          "text": "when"
+        },
+        {
+          "start": 113.847,
+          "end": 114.087,
+          "text": "I"
+        },
+        {
+          "start": 114.087,
+          "end": 114.367,
+          "text": "look"
+        },
+        {
+          "start": 114.367,
+          "end": 114.607,
+          "text": "in"
+        },
+        {
+          "start": 114.607,
+          "end": 114.807,
+          "text": "your"
+        },
+        {
+          "start": 114.807,
+          "end": 115.667,
+          "text": "eyes"
+        }
+      ]
     },
     {
       "start": 116.107,
       "end": 118.907,
-      "text": "I smile with pride, happy that you were"
+      "text": "I smile with pride, happy that you were",
+      "words": [
+        {
+          "start": 116.107,
+          "end": 116.567,
+          "text": "I"
+        },
+        {
+          "start": 116.567,
+          "end": 116.867,
+          "text": "smile"
+        },
+        {
+          "start": 116.867,
+          "end": 117.107,
+          "text": "with"
+        },
+        {
+          "start": 117.107,
+          "end": 117.687,
+          "text": "pride,"
+        },
+        {
+          "start": 117.687,
+          "end": 118.027,
+          "text": "happy"
+        },
+        {
+          "start": 118.027,
+          "end": 118.347,
+          "text": "that"
+        },
+        {
+          "start": 118.347,
+          "end": 118.607,
+          "text": "you"
+        },
+        {
+          "start": 118.607,
+          "end": 118.787,
+          "text": "were"
+        }
+      ]
     },
     {
       "start": 120.527,
       "end": 123.695,
-      "text": "Joy and love, your love is true, I"
+      "text": "Joy and love, your love is true, I",
+      "words": [
+        {
+          "start": 120.527,
+          "end": 121.167,
+          "text": "Joy"
+        },
+        {
+          "start": 121.167,
+          "end": 121.647,
+          "text": "and"
+        },
+        {
+          "start": 121.647,
+          "end": 122.407,
+          "text": "love,"
+        },
+        {
+          "start": 122.407,
+          "end": 122.567,
+          "text": "your"
+        },
+        {
+          "start": 122.575,
+          "end": 122.815,
+          "text": "love"
+        },
+        {
+          "start": 122.815,
+          "end": 123.095,
+          "text": "is"
+        },
+        {
+          "start": 123.095,
+          "end": 123.495,
+          "text": "true,"
+        },
+        {
+          "start": 123.495,
+          "end": 123.575,
+          "text": "I"
+        }
+      ]
     },
     {
       "start": 123.695,
       "end": 126.215,
-      "text": "know You are the best thing that has"
+      "text": "know You are the best thing that has",
+      "words": [
+        {
+          "start": 123.575,
+          "end": 123.855,
+          "text": "know"
+        },
+        {
+          "start": 123.975,
+          "end": 124.555,
+          "text": "You"
+        },
+        {
+          "start": 124.555,
+          "end": 124.815,
+          "text": "are"
+        },
+        {
+          "start": 124.815,
+          "end": 125.035,
+          "text": "the"
+        },
+        {
+          "start": 125.035,
+          "end": 125.375,
+          "text": "best"
+        },
+        {
+          "start": 125.375,
+          "end": 125.595,
+          "text": "thing"
+        },
+        {
+          "start": 125.595,
+          "end": 125.875,
+          "text": "that"
+        },
+        {
+          "start": 125.875,
+          "end": 126.095,
+          "text": "has"
+        }
+      ]
     },
     {
       "start": 126.215,
       "end": 127.155,
-      "text": "happened to me,"
+      "text": "happened to me,",
+      "words": [
+        {
+          "start": 126.095,
+          "end": 126.475,
+          "text": "happened"
+        },
+        {
+          "start": 126.475,
+          "end": 126.795,
+          "text": "to"
+        },
+        {
+          "start": 126.795,
+          "end": 127.035,
+          "text": "me,"
+        }
+      ]
     },
     {
       "start": 127.155,
       "end": 130.855,
-      "text": "Get up on the floor, dancing"
+      "text": "Get up on the floor, dancing",
+      "words": [
+        {
+          "start": 127.075,
+          "end": 128.555,
+          "text": "Get"
+        },
+        {
+          "start": 128.555,
+          "end": 128.915,
+          "text": "up"
+        },
+        {
+          "start": 128.915,
+          "end": 129.235,
+          "text": "on"
+        },
+        {
+          "start": 129.235,
+          "end": 129.515,
+          "text": "the"
+        },
+        {
+          "start": 129.515,
+          "end": 130.355,
+          "text": "floor,"
+        },
+        {
+          "start": 130.355,
+          "end": 130.735,
+          "text": "dancing"
+        }
+      ]
     },
     {
       "start": 130.855,
       "end": 131.735,
-      "text": "on the"
+      "text": "on the",
+      "words": [
+        {
+          "start": 130.735,
+          "end": 131.295,
+          "text": "on"
+        },
+        {
+          "start": 131.295,
+          "end": 131.615,
+          "text": "the"
+        }
+      ]
     },
     {
       "start": 136.295,
       "end": 139.235,
-      "text": "Get up on the floor, dancing to the"
+      "text": "Get up on the floor, dancing to the",
+      "words": [
+        {
+          "start": 136.295,
+          "end": 136.575,
+          "text": "Get"
+        },
+        {
+          "start": 136.575,
+          "end": 136.935,
+          "text": "up"
+        },
+        {
+          "start": 136.935,
+          "end": 137.175,
+          "text": "on"
+        },
+        {
+          "start": 137.175,
+          "end": 137.535,
+          "text": "the"
+        },
+        {
+          "start": 137.535,
+          "end": 138.375,
+          "text": "floor,"
+        },
+        {
+          "start": 138.375,
+          "end": 138.675,
+          "text": "dancing"
+        },
+        {
+          "start": 138.675,
+          "end": 138.995,
+          "text": "to"
+        },
+        {
+          "start": 138.995,
+          "end": 139.115,
+          "text": "the"
+        }
+      ]
     },
     {
       "start": 140.235,
       "end": 143.375,
-      "text": "Get up on the floor, dancing"
+      "text": "Get up on the floor, dancing",
+      "words": [
+        {
+          "start": 140.235,
+          "end": 140.675,
+          "text": "Get"
+        },
+        {
+          "start": 140.675,
+          "end": 140.955,
+          "text": "up"
+        },
+        {
+          "start": 140.955,
+          "end": 141.275,
+          "text": "on"
+        },
+        {
+          "start": 141.275,
+          "end": 141.535,
+          "text": "the"
+        },
+        {
+          "start": 141.535,
+          "end": 142.695,
+          "text": "floor,"
+        },
+        {
+          "start": 142.695,
+          "end": 143.255,
+          "text": "dancing"
+        }
+      ]
     }
   ]
 }

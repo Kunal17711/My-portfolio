@@ -1,4 +1,4 @@
-# Continuous music
+# Continuous music and cinematic background lyrics
 
 The owner confirmed publication/streaming rights for the three supplied tracks
 and display rights on 2 December 2026. The owner then requested automatic song
@@ -36,11 +36,37 @@ material approved for display. Cues must satisfy `0 <= start < end`; endpoints
 are exclusive. Text is rendered with `textContent`, never HTML. Empty,
 unapproved, malformed or mismatched configurations stay inactive.
 
+Optional `words` entries retain the existing transcription's word timestamp
+estimates. Their text must reconstruct the original line, and their bounds must
+validate. The original line text and line intervals are preserved. Valid word
+estimates produce one- or two-word visual groups; lines without usable word data
+remain line-synchronized. No word timings are interpolated or invented.
+
 The player reads the native audio clock on `timeupdate`/seek. Binary search
-selects a cue. At most two word elements are reused behind the project cards;
-text changes only at cue changes. The owner's later caption request uses a
-readable shaded caption treatment above the floating canvas, with pointer events
-disabled so dragging and pinch gestures pass through. No animation loop or audio analyser is used.
+selects a cue. One bounded timeout near a cue boundary supplements native media
+events; every callback rereads `audio.currentTime`. Waiting/buffering, pause,
+hidden tabs and inactive screens cancel that scheduling. A stalled clock never
+spins an independent timer.
+
+The presentation module and its stylesheet are dynamically loaded only after
+music consent and approved timing data. Archivo Black is hosted as WOFF2,
+exclusively under the `CinematicDisplay` family. Its SIL OFL license accompanies
+the font in `assets/fonts/Archivo-Black-OFL.txt`; the source is the
+[Google Fonts Archivo Black package](https://github.com/google/fonts/tree/main/ofl/archivoblack).
+Silent visits request neither this module/stylesheet nor its font.
+
+`#cinematicLyricsLayer` is a direct child of the isolated CRT `#screen`, outside
+the draggable `#world`. Existing pointer illumination is at z=2; lyrics use z=3
+and the complete project viewport uses z=4. The existing glass/scanline/vignette
+layers remain at 20–23, branding/navigation at 30/35, music at 46, and the AI root
+outside the scene at 180. Cards and video therefore always occlude the lettering.
+
+Two reused text elements use deterministic center, left, right, full-width and
+occasional rotated editorial compositions. Static grey-beige gradient lettering,
+60–260px responsive type and bounded opacity/transform animations replace the
+foreground caption strip. There is no text background box, padding, border,
+shadow, blur, per-frame script, audio analyser or new WebGL context. The layer
+has `pointer-events:none` and `aria-hidden:true`. Text mutates only on cue changes.
 Internal pages, the assistant and hidden tabs suspend text selection. Returning
 resynchronizes with the current media position. The build hashes cue files and
 all three audio assets with their final bytes.

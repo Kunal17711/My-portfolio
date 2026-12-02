@@ -51,12 +51,15 @@ test('versioned assets hash final dependency bytes and preserve data-URL CSS',as
   try{
     const put=(name,text)=>{const file=path.join(directory,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text)};
     put('assets/fonts/VT323-Regular.woff2','font-fixture');
+    put('assets/fonts/ArchivoBlack.woff2','cinematic-font-fixture');
+    put('cinematic-lyrics.css',`@font-face{font-family:CinematicDisplay;src:url('/assets/fonts/ArchivoBlack.woff2')} .cinematic-lyrics-layer{pointer-events:none}`);
+    put('assets/js/cinematic-lyrics.js',`export const stylesheet='/cinematic-lyrics.css';`);
     put('assets/images/project.webp','image-fixture');
     for(const [index,name] of ['audiio1','audiio2','audio3'].entries()){
       put(`assets/audio/${name}.mp3`,'audio-fixture-'+index);
       put(`assets/lyrics/audio${index+1}.json`,JSON.stringify({trackId:`audio${index+1}`,approved:false,cues:[]}));
     }
-    put('music-controller.js',`export const track={src:'/assets/audio/audiio1.mp3',cues:'/assets/lyrics/audio1.json'};`);
+    put('music-controller.js',`export const track={src:'/assets/audio/audiio1.mp3',cues:'/assets/lyrics/audio1.json'};export const load=()=>import('/assets/js/cinematic-lyrics.js');`);
     put('assets/js/ai-orb.js','export function createOrb() {}');
     put('app.js',`const image='/assets/images/project.webp';import('/assets/js/ai-orb.js');`);
     put('intro.js','document.body.dataset.started="true";');
@@ -82,6 +85,14 @@ test('versioned assets hash final dependency bytes and preserve data-URL CSS',as
     const controller=fs.readFileSync(path.join(directory,map['/music-controller.js']),'utf8');
     assert.ok(controller.includes(map['/assets/audio/audiio1.mp3']));
     assert.ok(controller.includes(map['/assets/lyrics/audio1.json']));
+    assert.ok(controller.includes(map['/assets/js/cinematic-lyrics.js']));
+    const presentation=fs.readFileSync(path.join(directory,map['/assets/js/cinematic-lyrics.js']),'utf8');
+    assert.ok(presentation.includes(map['/cinematic-lyrics.css']));
+    const presentationCss=fs.readFileSync(path.join(directory,map['/cinematic-lyrics.css']),'utf8');
+    assert.ok(presentationCss.includes(map['/assets/fonts/ArchivoBlack.woff2']));
+    assert.ok(!html.includes(map['/cinematic-lyrics.css']));
+    assert.ok(!html.includes(map['/assets/fonts/ArchivoBlack.woff2']));
+    assert.ok(!fs.readFileSync(path.join(directory,map['/intro-critical.css']),'utf8').includes('CinematicDisplay'));
     const boot=fs.readFileSync(path.join(directory,map['/portfolio-boot.js']),'utf8');
     assert.ok(!boot.includes(map['/music-controller.js']),'controller never appears in the deferred classic script plan');
     assert.match(fs.readFileSync(path.join(directory,'projects/index.html'),'utf8'),/asset-runtime\.[a-f0-9]{12}\.js/);

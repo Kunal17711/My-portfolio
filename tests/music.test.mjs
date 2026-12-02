@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createMusicController,MUSIC_TRACKS,approvedCues,cueAt} from '../music-controller.js';
+import {createMusicController,MUSIC_TRACKS,approvedCues,cueAt,visualCuesFor} from '../music-controller.js';
 
 class FakeAudio extends EventTarget {
     paused=true;ended=false;loop=true;preload='auto';currentTime=0;duration=10;volume=.3;error=null;plays=[];attributes=new Map();listeners=new Set();
@@ -27,9 +27,10 @@ test('consent gates native media loading and stored preference never autoplays',
 
 test('real-ended state advances all three tracks in order and loops the playlist',async()=>{
     const {audio,controller}=make();await controller.play();
+    const listenerCount=audio.listeners.size;
     audio.dispatchEvent(new Event('ended'));assert.equal(controller.getState().index,0);
     for(let round=0;round<9;round++){audio.finish();await Promise.resolve();assert.equal(controller.getState().index,(round+1)%3);}
-    assert.equal(audio.loop,false);assert.equal(audio.listeners.size,9);controller.dispose();assert.equal(audio.listeners.size,0);
+    assert.equal(audio.loop,false);assert.equal(audio.listeners.size,listenerCount);controller.dispose();assert.equal(audio.listeners.size,0);
 });
 
 test('manual pause, volume, seeking, next and previous retain one element',async()=>{
@@ -68,10 +69,25 @@ test('stale play rejection cannot skip a newly selected track',async()=>{
 
 test('subscription cleanup and dispose do not accumulate listeners across cycles',async()=>{
     const {audio,controller}=make();let calls=0;
+    const listenerCount=audio.listeners.size;
     for(let i=0;i<100;i++){const unsubscribe=controller.subscribe(()=>calls++);unsubscribe();}
     assert.equal(calls,100);await controller.play();assert.equal(calls,100);
     for(let i=0;i<30;i++){audio.finish();await Promise.resolve();}
-    assert.equal(audio.listeners.size,9);controller.dispose();assert.equal(audio.listeners.size,0);const count=audio.plays.length;audio.finish();assert.equal(audio.plays.length,count);
+    assert.equal(audio.listeners.size,listenerCount);controller.dispose();assert.equal(audio.listeners.size,0);const count=audio.plays.length;audio.finish();assert.equal(audio.plays.length,count);
+});
+
+test('word presentation uses supplied timestamps and preserves line-only cues without guessing',()=>{
+    const lines=approvedCues({approved:true,trackId:'audio1',cues:[
+        {start:0,end:4,text:'ONE TWO THREE FOUR',words:[{text:'ONE',start:.1,end:.5},{text:'TWO',start:.6,end:1},{text:'THREE',start:1.3,end:1.8},{text:'FOUR',start:2,end:2.5}]},
+        {start:5,end:8,text:'LINE WITHOUT WORD TIMINGS'},
+        {start:9,end:11,text:'KEEP THIS LINE',words:[{text:'DIFFERENT',start:9,end:10}]}
+    ]},'audio1');
+    const cues=visualCuesFor(lines);
+    assert.deepEqual(cues.map(({start,end,text,wordTimed})=>({start,end,text,wordTimed})),[
+        {start:.1,end:1,text:'ONE TWO',wordTimed:true},{start:1.3,end:2.5,text:'THREE FOUR',wordTimed:true},
+        {start:5,end:8,text:'LINE WITHOUT WORD TIMINGS',wordTimed:false},{start:9,end:11,text:'KEEP THIS LINE',wordTimed:false}
+    ]);
+    assert.equal(cueAt(cues,1.1),-1,'real instrumental gaps remain empty');
 });
 
 test('only explicit, valid, track-specific approved text can be synchronized',()=>{

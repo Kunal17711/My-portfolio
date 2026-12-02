@@ -64,8 +64,8 @@ export async function versionAssets(directory) {
   for(const file of files.filter(file=>file.endsWith('.css')))emit(file,optimize(css(read(file),file)));
   const scripts=[...home.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(match=>match[1].replace(/^\//,''));
   const jsFiles=files.filter(file=>file.endsWith('.js'));
-  // The orb is the only dynamically imported JS dependency.
-  jsFiles.sort((a,b)=>(a.endsWith('ai-orb.js')?-1:0)-(b.endsWith('ai-orb.js')?-1:0));
+  // Dynamic dependencies are hashed before their importing controllers.
+  jsFiles.sort((a,b)=>(/(?:ai-orb|cinematic-lyrics)\.js$/.test(a)?-1:0)-(/(?:ai-orb|cinematic-lyrics)\.js$/.test(b)?-1:0));
   for(const file of jsFiles)emit(file,rewrite(read(file)));
   const runtime=`window.KB_ASSETS=${JSON.stringify(mediaAssets)};window.KB_ASSET=value=>{const key='/'+String(value).replace(/^\\//,'');return window.KB_ASSETS[key]||value};`;
   const runtimeUrl=emit('asset-runtime.js',runtime);

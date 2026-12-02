@@ -52,11 +52,16 @@ test('versioned assets hash final dependency bytes and preserve data-URL CSS',as
     const put=(name,text)=>{const file=path.join(directory,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text)};
     put('assets/fonts/VT323-Regular.woff2','font-fixture');
     put('assets/images/project.webp','image-fixture');
+    for(const [index,name] of ['audiio1','audiio2','audio3'].entries()){
+      put(`assets/audio/${name}.mp3`,'audio-fixture-'+index);
+      put(`assets/lyrics/audio${index+1}.json`,JSON.stringify({trackId:`audio${index+1}`,approved:false,cues:[]}));
+    }
+    put('music-controller.js',`export const track={src:'/assets/audio/audiio1.mp3',cues:'/assets/lyrics/audio1.json'};`);
     put('assets/js/ai-orb.js','export function createOrb() {}');
     put('app.js',`const image='/assets/images/project.webp';import('/assets/js/ai-orb.js');`);
     put('intro.js','document.body.dataset.started="true";');
     put('style.css',`@font-face{font-family:VT323;src:url('assets/fonts/VT323-Regular.woff2')}#screen{color:red}.deferred{background-image:url("data:image/svg+xml,%3Csvg%3E%3Cpath filter='url(%23n)'/%3E%3C/svg%3E")}`);
-    put('index.html','<html><head><link rel="stylesheet" href="style.css"></head><body><main id="screen"></main><script src="app.js" defer></script><script src="intro.js" defer></script></body></html>');
+    put('index.html','<html><head><link rel="stylesheet" href="style.css"></head><body><main id="screen"></main><script src="music-controller.js" type="module"></script><script src="app.js" defer></script><script src="intro.js" defer></script></body></html>');
     put('projects/index.html','<html><head></head><body><img src="/assets/images/project.webp"><script src="/app.js" defer></script></body></html>');
     await versionAssets(directory);
     const map=JSON.parse(fs.readFileSync(path.join(directory,'asset-manifest.json')));
@@ -72,6 +77,13 @@ test('versioned assets hash final dependency bytes and preserve data-URL CSS',as
     const html=fs.readFileSync(path.join(directory,'index.html'),'utf8');
     assert.equal((html.match(/rel="stylesheet"/g)||[]).length,1);
     assert.doesNotMatch(html,/undefined|onload=/);
+    assert.equal(html.split(map['/music-controller.js']).length-1,1,'one critical controller module');
+    assert.ok(html.includes(`src="${map['/music-controller.js']}" type="module"`));
+    const controller=fs.readFileSync(path.join(directory,map['/music-controller.js']),'utf8');
+    assert.ok(controller.includes(map['/assets/audio/audiio1.mp3']));
+    assert.ok(controller.includes(map['/assets/lyrics/audio1.json']));
+    const boot=fs.readFileSync(path.join(directory,map['/portfolio-boot.js']),'utf8');
+    assert.ok(!boot.includes(map['/music-controller.js']),'controller never appears in the deferred classic script plan');
     assert.match(fs.readFileSync(path.join(directory,'projects/index.html'),'utf8'),/asset-runtime\.[a-f0-9]{12}\.js/);
   }finally{fs.rmSync(directory,{recursive:true,force:true})}
 });

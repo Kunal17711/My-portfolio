@@ -1177,25 +1177,7 @@
 
 /* Premium white typing text */
 
-#kbIntroText {
-
-    color: #f5f7ed !important;
-
-    text-shadow:
-        0 0 8px rgba(255,255,255,.12) !important;
-
-}
-
 /* Parrot typing cursor */
-
-#kbIntroText::after {
-
-    background: #eaffb6 !important;
-
-    box-shadow:
-        0 0 8px rgba(196,255,54,.25) !important;
-
-}
 
 
 /* RICH PARROT INTRO REFINEMENT */

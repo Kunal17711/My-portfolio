@@ -108,9 +108,6 @@
         "kbVideoSound"
     );
 
-    const music = document.getElementById("audio");
-
-    let resumeMusic = false;
 
     video.muted = true;
     video.defaultMuted = true;
@@ -197,15 +194,7 @@
             // Prevent background music and video audio
             // from playing over each other.
 
-            resumeMusic = Boolean(
-                music && !music.paused
-            );
-
-            if (resumeMusic) {
-
-                music.pause();
-
-            }
+            window.KB_MUSIC?.suspend('video');
 
             video.muted = false;
 
@@ -217,13 +206,7 @@
 
                 video.muted = true;
 
-                if (resumeMusic && music) {
-
-                    music.play().catch(() => {});
-
-                    resumeMusic = false;
-
-                }
+                void window.KB_MUSIC?.resume('video');
 
                 console.warn(error);
 
@@ -233,13 +216,7 @@
 
             video.muted = true;
 
-            if (resumeMusic && music) {
-
-                music.play().catch(() => {});
-
-                resumeMusic = false;
-
-            }
+            void window.KB_MUSIC?.resume('video');
 
         }
 

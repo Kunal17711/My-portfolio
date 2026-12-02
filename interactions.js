@@ -178,6 +178,8 @@
     }
 
     function isHome() {
+        if (location.pathname !== '/' || screen.matches('.off,.kb-content-inactive') ||
+            document.documentElement.classList.contains('kb-ai-active')) return false;
         return !visible("kbInternalPages") &&
             !visible("kbServiceScreen") &&
             !screen.classList.contains("kb-intro-running");
@@ -218,8 +220,11 @@
 
     let previousFocus;
     let previousInert = [];
+    let disposePanel;
 
     function openPanel(title,description) {
+        disposePanel?.();
+        disposePanel=undefined;
 
         if (overlay.hidden) {
             previousFocus = document.activeElement;
@@ -260,6 +265,8 @@
     }
 
     function closePanel() {
+        disposePanel?.();
+        disposePanel=undefined;
         overlay.hidden = true;
 
         previousInert.forEach(([node,inert]) => {
@@ -482,43 +489,6 @@
         card.appendChild(list);
     }
 
-    // Existing background music.
-
-    function findAudio() {
-        return document.getElementById("audio") || [...document.querySelectorAll("audio")]
-            .find(audio => {
-
-                const source =
-                    audio.currentSrc ||
-                    audio.src ||
-                    audio.querySelector("source")?.src ||
-                    "";
-
-                return /fav-song/i.test(source);
-            });
-    }
-
-    let fallbackAudio;
-
-    function getAudio() {
-
-        const existing = findAudio();
-
-        if (existing) return existing;
-
-        if (!fallbackAudio) {
-
-            fallbackAudio = new Audio(
-                "assets/audio/fav-song.mp3"
-            );
-
-            fallbackAudio.loop = true;
-            fallbackAudio.volume = .3;
-        }
-
-        return fallbackAudio;
-    }
-
     function showMusic() {
 
         openPanel(
@@ -526,7 +496,8 @@
             "Listen while exploring the portfolio."
         );
 
-        const audio = getAudio();
+        const music = window.KB_MUSIC;
+        if (!music) return;
 
         const actions = el("div","kb-music-actions");
 
@@ -540,7 +511,7 @@
         volume.min = "0";
         volume.max = "1";
         volume.step = ".01";
-        volume.value = audio.volume;
+        volume.value = music.getState().volume;
 
         volume.setAttribute("aria-label","Music volume");
 
@@ -548,46 +519,32 @@
             "p","kb-interaction-description"
         );
 
-        function update() {
+        function update(state) {
             play.innerHTML = svg(
-                audio.paused ? "play" : "pause"
+                state.playing ? "pause" : "play"
             );
 
             play.setAttribute(
                 "aria-label",
-                audio.paused ? "Play music" : "Pause music"
+                state.playing ? "Pause music" : "Play music"
             );
 
-            status.textContent = audio.paused
-                ? "Music paused"
-                : "Music playing";
+            status.textContent = state.status || (state.playing ? "Playing: " : "Paused: ")+state.track.label;
+            volume.value=String(state.volume);
         }
 
-        play.addEventListener("click",async () => {
-
-            try {
-                if (audio.paused) {
-                    await audio.play();
-                } else {
-                    audio.pause();
-                }
-
-                update();
-
-            } catch {
-                status.textContent =
-                    "Unable to play the audio file.";
-            }
-        });
+        play.addEventListener("click",() => music.toggle());
 
         volume.addEventListener("input",() => {
-            audio.volume = Number(volume.value);
+            music.setVolume(Number(volume.value));
         });
-
-        actions.append(play,volume);
+        const previous=el("button","","‹"),next=el("button","","›");
+        previous.type=next.type="button";
+        previous.setAttribute("aria-label","Previous track");next.setAttribute("aria-label","Next track");
+        previous.addEventListener("click",()=>music.previous());next.addEventListener("click",()=>music.next());
+        actions.append(previous,play,next,volume);
         card.append(actions,status);
-
-        update();
+        disposePanel=music.subscribe(update);
     }
 
     // Professional command interface.
@@ -820,7 +777,15 @@
 
     let scheduled = false;
 
-    new MutationObserver(() => {
+    const pageObserver = new MutationObserver(records => {
+
+        // Song words and playback icons do not change the page mode. Avoid
+        // computed-style reads and project scans on every synchronized cue.
+        if (!records.some(record => record.type === 'attributes'
+            ? record.target === screen || record.target === document.documentElement || ['kbInternalPages','kbServiceScreen','kbIdentityScreen','kbContactPage'].includes(record.target.id)
+            : [...record.addedNodes].some(node => node instanceof Element &&
+                (node.matches('.project-card,.project-tile,.project-item,[data-project-id]') ||
+                 node.querySelector('.project-card,.project-tile,.project-item,[data-project-id]'))))) return;
 
         if (scheduled) return;
 
@@ -831,12 +796,14 @@
             synchronize();
         });
 
-    }).observe(screen,{
+    });
+    pageObserver.observe(screen,{
         childList:true,
         subtree:true,
         attributes:true,
         attributeFilter:["hidden","class"]
     });
+    pageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
     synchronize();
 

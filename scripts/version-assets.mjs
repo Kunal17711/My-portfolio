@@ -22,6 +22,7 @@ export async function versionAssets(directory) {
     fs.writeFileSync(path.join(directory,url.slice(1)),bytes);assets['/'+original]=url;return url;
   }
   for(const file of files.filter(file=>/\.(?:avif|webp|png|jpe?g|svg|gif|ico|mp4|webm|mp3|ogg|wav|woff2?)$/i.test(file)))emit(file,fs.readFileSync(path.join(directory,file)));
+  for(const file of files.filter(file=>/^assets\/lyrics\/audio[123]\.json$/.test(file)))emit(file,fs.readFileSync(path.join(directory,file)));
   // The full TTF sources remain in the repository for provenance, not delivery.
   for(const file of files.filter(file=>file.endsWith('.ttf')))fs.unlinkSync(path.join(directory,file));
   const mediaAssets={...assets};
@@ -51,7 +52,7 @@ export async function versionAssets(directory) {
     ast.walkAtRules('font-face',rule=>{if(!/VT323/.test(rule.toString()))rule.remove()});
     ast.walkRules(rule=>{
       if(rule.parent.type==='atrule'&&/keyframes$/.test(rule.parent.name))return;
-      const selectors=rule.selectors.filter(selector=>selector.split(/\s+/).every(part=>criticalSelector.test(part))||/#kbIntroScreen|#kbIntroText|\.kb-intro-content|#kbTransition/.test(selector)||file==='performance.css'&&selector.includes('kb-intro-running'));
+      const selectors=rule.selectors.filter(selector=>selector.split(/\s+/).every(part=>criticalSelector.test(part))||/#kbIntro|\.kb-intro-|#kbTransition/.test(selector)||file==='performance.css'&&selector.includes('kb-intro-running'));
       if(selectors.length)rule.selector=selectors.join(',');else rule.remove();
     });
     critical.push(ast.toString());
@@ -93,9 +94,10 @@ export async function versionAssets(directory) {
     let html=read(file);
     if(icon&&!/<link[^>]*rel=["'](?:shortcut )?icon["']/.test(html))html=html.replace('</head>',icon+'</head>');
     if(file==='index.html') {
-      html=html.replace(/<link rel="stylesheet"[^>]*>\s*/g,'').replace(/<script src="[^"]+" defer><\/script>\s*/g,'');
+      html=html.replace(/<link rel="stylesheet"[^>]*>\s*/g,'').replace(/<script src="[^"]+" (?:defer|type="module")><\/script>\s*/g,'');
       html=html.replace('</head>',`<link rel="preload" href="${assets['/assets/fonts/VT323-Regular.woff2']}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${criticalUrl}"></head>`);
-      html=html.replace('</body>',`<script src="${bootUrl}" defer></script><script src="${assets['/intro.js']}" defer></script></body>`);
+      const controller=assets['/music-controller.js'];
+      html=html.replace('</body>',`<script src="${bootUrl}" defer></script>${controller?`<script src="${controller}" type="module"></script>`:''}<script src="${assets['/intro.js']}" defer></script></body>`);
     }else if(/<script[^>]+src=/.test(html)) {
       html=html.replace(/(<script[^>]+src=)/,`<script src="${runtimeUrl}" defer></script>$1`);
     }

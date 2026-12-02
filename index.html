@@ -37,8 +37,13 @@
 <div id="television">
 
     <main id="screen" class="kb-intro-running">
-        <div id="kbIntroScreen" role="region" aria-label="Introduction. Press Escape to skip.">
-            <div class="kb-intro-content"><p id="kbIntroText">H</p></div>
+        <div id="kbIntroScreen" role="region" aria-labelledby="kbIntroQuestion">
+            <div class="kb-intro-content">
+                <svg class="kb-intro-headphones" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36V29a20 20 0 0 1 40 0v7M12 31h5v21h-5a6 6 0 0 1-6-6v-9a6 6 0 0 1 6-6Zm40 0h-5v21h5a6 6 0 0 0 6-6v-9a6 6 0 0 0-6-6Z"/></svg>
+                <h2 id="kbIntroQuestion">Would you like to listen to my favourite music while exploring my work?</h2>
+                <div class="kb-intro-actions"><button id="kbIntroYes" type="button" disabled>YES</button><button id="kbIntroNo" type="button">NO</button></div>
+                <p id="kbIntroMessage" role="status"></p>
+            </div>
         </div>
         <div id="kbTransition"></div>
 
@@ -195,9 +200,9 @@
 
 </dialog>
 
-<audio id="audio" loop preload="none">
-    <source src="assets/audio/fav-song.mp3" type="audio/mpeg">
-</audio>
+<audio id="audio" preload="none"></audio>
+
+<script src="music-controller.js" type="module"></script>
 
 <script src="media.js" defer></script>
 <script src="projects-data.js" defer></script>
@@ -224,6 +229,7 @@
 <script src="/identity-content.js" defer></script>
 <script src="/identity.js" defer></script>
 <script src="router.js" defer></script>
+<script src="contact-page.js" defer></script>
 <script src="/assets/js/ai-assistant.js" defer></script>
 </body>
 </html>

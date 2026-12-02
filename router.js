@@ -15,7 +15,7 @@
             return `/${url.hash.slice(1)}/`;
         }
         const path = url.pathname.replace(/\/+$/, "") || "/";
-        if (["/", "/about", "/projects", "/who-is-kunal", "/services"].includes(path)) {
+        if (["/", "/about", "/projects", "/who-is-kunal", "/services", "/contact"].includes(path)) {
             return path === "/" ? "/" : path + "/";
         }
         const service = path.match(/^\/services\/([a-z0-9-]+)$/);
@@ -34,6 +34,7 @@
         const screen = document.getElementById("screen");
         const detail = document.getElementById("detail");
         if (detail?.open) detail.close();
+        if (path !== '/contact/') window.KB_CONTACT_PAGE?.close();
         if (screen?.classList.contains("kb-intro-running")) {
             document.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape",bubbles:true}));
         }
@@ -50,6 +51,7 @@
         if (!isPage && isOpen("kbInternalPages")) window.KB_PAGE?.close();
 
         if (path === "/") return;
+        if (path === '/contact/') { await window.KB_CONTACT_PAGE?.open();return; }
         if (path === "/who-is-kunal/") {
             window.KB_IDENTITY?.open();
             return;
@@ -76,6 +78,7 @@
                 history.pushState({kb:true}, "", normalized);
             }
             await show(normalized);
+            window.dispatchEvent(new Event('kb:navigation'));
             const canonical = document.querySelector('link[rel="canonical"]');
             if (canonical) {
                 const publicOrigin = new URL(canonical.href).origin;
@@ -84,6 +87,7 @@
                 if (ogUrl) ogUrl.content = canonical.href;
             }
         }).catch(error => console.error("Navigation failed:", error));
+        return navigating;
     }
 
     window.addEventListener("click", event => {

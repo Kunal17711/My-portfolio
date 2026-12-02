@@ -112,8 +112,6 @@ const reducedMotion = window.matchMedia(
 
 let activeIndex = 0;
 let powered = true;
-let musicPlaying = false;
-let resumeMusic = false;
 
 const camera = {
     x: 0,
@@ -559,69 +557,22 @@ $("reset").onclick = resetView;
 
 // MUSIC SYSTEM
 
-audio.volume = 0.30;
+function toggleMusic() { if (powered) return window.KB_MUSIC?.toggle(); }
 
-function updateMusicButton() {
-
-    $("music").textContent =
-        musicPlaying ? "MUSIC ON" : "MUSIC OFF";
-
-    $("music").classList.toggle(
-        "playing",
-        musicPlaying
-    );
-
-    $("music").setAttribute(
-        "aria-pressed",
-        String(musicPlaying)
-    );
-
-}
-
-async function toggleMusic() {
-
-    if (!powered) return;
-
-    if (musicPlaying) {
-
-        audio.pause();
-
-        musicPlaying = false;
-
-    } else {
-
-        try {
-
-            await audio.play();
-
-            musicPlaying = true;
-
-        } catch (error) {
-
-            console.error("Audio failed:", error);
-
-            $("music").textContent = "AUDIO ERROR";
-
-            setTimeout(updateMusicButton, 2000);
-
-            return;
-
-        }
-
-    }
-
-    updateMusicButton();
-
-}
+window.KB_MUSIC?.subscribe(state => {
+    $("music").textContent = state.playing ? "MUSIC ON" : "MUSIC OFF";
+    $("music").classList.toggle("playing",state.playing);
+    $("music").setAttribute("aria-pressed",String(state.playing));
+    const volume=Math.round(state.volume*100);
+    $("volume").value=String(volume);
+    $("volumeValue").textContent=volume+"%";
+});
 
 $("music").onclick = toggleMusic;
 
 $("volume").addEventListener("input", event => {
 
-    audio.volume = Number(event.target.value) / 100;
-
-    $("volumeValue").textContent =
-        event.target.value + "%";
+    window.KB_MUSIC?.setVolume(Number(event.target.value)/100);
 
 });
 
@@ -635,11 +586,7 @@ async function togglePower() {
 
     if (!powered) {
 
-        resumeMusic = musicPlaying;
-
-        audio.pause();
-
-        musicPlaying = false;
+        window.KB_MUSIC?.suspend('power');
 
         if (detail.open) detail.close();
 
@@ -648,25 +595,9 @@ async function togglePower() {
         triggerGlitch();
         scheduleRender();
 
-        if (resumeMusic) {
-
-            try {
-
-                await audio.play();
-
-                musicPlaying = true;
-
-            } catch (error) {
-
-                musicPlaying = false;
-
-            }
-
-        }
+        void window.KB_MUSIC?.resume('power');
 
     }
-
-    updateMusicButton();
 
 }
 

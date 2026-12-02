@@ -9,4 +9,3 @@ html.kb-ai-active .tile-inner,
 html.kb-tab-hidden .tile-inner { animation-play-state:paused; }
 /* Internal documents use native scrolling and browser accessibility pinch zoom. */
 #ipScroller, .kbs-scroller, .kbi-scroller { touch-action:pan-x pan-y pinch-zoom; }
-html.kb-tab-hidden #kbIntroText::after { animation-play-state:paused; }

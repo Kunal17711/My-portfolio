@@ -34,6 +34,9 @@ test('private knowledge contains only approved entry counts and reviewed statist
   assert.ok(suggestions(retrieve('website development service')).some(item=>item.route==='/services/website-development/'));
   assert.equal(retrieve('What can I hire Kunal Builds to create?')[0].type,'service');
   assert.equal(retrieve('How do I contact Kunal?')[0].route,'/contact/');
+  assert.equal(retrieve('Can I buy you a coffee to support your work?')[0].route,'/support/');
+  assert.ok(suggestions(retrieve('Buy me a coffee')).some(item=>item.route==='/support/'));
+  assert.match(knowledge.entries.find(item=>item.id==='support').description,/Do not claim live payments are enabled/);
 });
 
 test('streams only answer content and server-approved links',async()=>{

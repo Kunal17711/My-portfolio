@@ -1,0 +1,10 @@
+# Keep new support text assets reproducible across Windows and Vercel Linux.
+assets/support/*.svg text eol=lf
+assets/support/*.txt text eol=lf
+assets/js/support-page.js text eol=lf
+support/** text eol=lf
+server/support/** text eol=lf
+support.css text eol=lf
+support-launcher.css text eol=lf
+support-launcher.js text eol=lf
+SUPPORT_SETUP.md text eol=lf

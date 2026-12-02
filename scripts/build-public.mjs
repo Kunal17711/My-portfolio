@@ -8,6 +8,7 @@ import {versionAssets} from './version-assets.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 if(process.env.VERCEL==='1'&&(process.env.AI_TEST_MOCK==='1'||process.env.AI_TEST_LIVE==='1'||process.env.AI_LOCAL_DEV==='true'))throw new Error('Local assistant test flags are forbidden in Vercel builds.');
+if(process.env.VERCEL==='1'&&(process.env.SUPPORT_TEST_MOCK==='true'||process.env.SUPPORT_LOCAL_DEV==='true'))throw new Error('Local support test flags are forbidden in Vercel builds.');
 const destination=path.resolve(root,'public');
 if(destination!==path.join(root,'public')||!destination.startsWith(root+path.sep))throw new Error('Invalid public output directory');
 execFileSync(process.execPath,[path.join(root,'scripts/build-knowledge.mjs')],{stdio:'inherit'});
@@ -17,7 +18,7 @@ const rootFiles=fs.readdirSync(root,{withFileTypes:true}).filter(item=>item.isFi
   ['index.html','404.html','robots.txt','sitemap.xml','pages-content.html','google3d850b3790bc6e81.html'].includes(item.name)||/\.(css|js)$/.test(item.name)
 ));
 for(const entry of rootFiles)fs.copyFileSync(path.join(root,entry.name),path.join(destination,entry.name));
-const staticFolders=['about','projects','services','who-is-kunal','contact'];
+const staticFolders=['about','projects','services','who-is-kunal','contact','support'];
 const safeAsset=/\.(?:avif|webp|png|jpe?g|svg|gif|ico|mp4|webm|mp3|ogg|wav|woff2?|ttf)$/i;
 function copyFolder(relative,filter){
   const source=path.join(root,relative);if(!fs.existsSync(source))return;
@@ -30,7 +31,8 @@ function copyFolder(relative,filter){
   }
 }
 for(const folder of staticFolders)copyFolder(folder,file=>file.endsWith(`${path.sep}index.html`));
-copyFolder('assets',file=>safeAsset.test(file)||/assets[\\/]lyrics[\\/]audio[123]\.json$/.test(file)||file.endsWith(`${path.sep}Archivo-Black-OFL.txt`)||file.endsWith(`${path.sep}cinematic-lyrics.js`)||file.endsWith(`${path.sep}ai-assistant.js`)||file.endsWith(`${path.sep}ai-orb.js`)||file.endsWith(`${path.sep}ai-assistant.css`));
+copyFolder('assets',file=>safeAsset.test(file)||/assets[\\/]lyrics[\\/]audio[123]\.json$/.test(file)||file.endsWith(`${path.sep}Archivo-Black-OFL.txt`)||file.endsWith(`${path.sep}archivo-license.txt`)||file.endsWith(`${path.sep}support-page.js`)||file.endsWith(`${path.sep}cinematic-lyrics.js`)||file.endsWith(`${path.sep}ai-assistant.js`)||file.endsWith(`${path.sep}ai-orb.js`)||file.endsWith(`${path.sep}ai-assistant.css`));
+copyFolder('assets/support',file=>file.endsWith(`${path.sep}VT323-OFL.txt`));
 async function optimizeAssets(directory){
   for(const item of fs.readdirSync(directory,{withFileTypes:true})){
     const full=path.join(directory,item.name);

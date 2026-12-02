@@ -51,7 +51,7 @@ export function prepareSeo(publicRoot,rawOrigin,{indexable=true}={}){
     });
     if(origin&&!html.includes('type="application/ld+json"')){
       const title=html.match(/<title>(.*?)<\/title>/i)?.[1]?.split('|')[0]?.trim()||'Kunal Builds';
-      const type=route==='/about/'?'AboutPage':route==='/contact/'?'ContactPage':'CollectionPage';
+      const type=route==='/about/'?'AboutPage':route==='/contact/'?'ContactPage':route==='/support/'?'WebPage':'CollectionPage';
       const schema={'@context':'https://schema.org','@graph':[{'@type':type,name:title,url:origin+route,about:{'@type':'Person','@id':origin+'/#person',name:'Kunal'}},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:title,item:origin+route}]}]};
       html=html.replace(/<\/head>/i,`<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);
     }

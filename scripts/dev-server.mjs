@@ -5,6 +5,7 @@ import {Readable} from 'node:stream';
 import {once} from 'node:events';
 import {execFileSync} from 'node:child_process';
 import {createAssistantHandler} from '../api/assistant.js';
+import {createSupportHandler} from '../server/support/handler.mjs';
 import {createMemoryLimiterForTests} from '../server/assistant/rate-limit.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
@@ -35,16 +36,17 @@ const mockProvider=async(_url,options)=>{
   }}),{status:200,headers:{'Content-Type':'text/event-stream'}});
 };
 const handler=createAssistantHandler({environment,fetchProvider:mock?mockProvider:fetch,limiter:mock?createMemoryLimiterForTests({visitorMinute:1000,visitorDay:1000,globalMinute:1000,globalDay:1000,globalMinuteTokens:1000000,globalDayTokens:1000000}):liveTest?createMemoryLimiterForTests():null});
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.mp3':'audio/mpeg','.mp4':'video/mp4','.ttf':'font/ttf','.woff2':'font/woff2'};
-const csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'";
-const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()','X-Frame-Options':'DENY','Content-Security-Policy':csp};
+const supportHandler=createSupportHandler({environment:{...environment,SUPPORT_LOCAL_DEV:'true'}});
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.avif':'image/avif','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.mp3':'audio/mpeg','.mp4':'video/mp4','.ttf':'font/ttf','.woff2':'font/woff2'};
+const csp="default-src 'self'; script-src 'self' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://api.razorpay.com; frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'";
+const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=(self "https://api.razorpay.com" "https://checkout.razorpay.com")','X-Frame-Options':'DENY','Content-Security-Policy':csp};
 const server=http.createServer(async(req,res)=>{
   try{
-    if(['/api/assistant','/api/assistant/'].includes(req.url?.split('?')[0])){
+    if(['/api/assistant','/api/assistant/'].includes(req.url?.split('?')[0])||/^\/api\/support\/[a-z-]+\/?$/.test(req.url?.split('?')[0]||'')){
       const abort=new AbortController();res.on('close',()=>{if(!res.writableEnded)abort.abort()});
       const headers=new Headers(req.headers);headers.set('x-kb-local-ip',req.socket.remoteAddress||'127.0.0.1');
-      const webRequest=new Request(`http://localhost:${port}/api/assistant/`,{method:req.method,headers,body:req.method==='GET'||req.method==='HEAD'?undefined:Readable.toWeb(req),duplex:'half',signal:abort.signal});
-      const reply=await handler(webRequest);
+      const webRequest=new Request(`http://localhost:${port}${req.url}`,{method:req.method,headers,body:req.method==='GET'||req.method==='HEAD'?undefined:Readable.toWeb(req),duplex:'half',signal:abort.signal});
+      const reply=await (req.url.startsWith('/api/support/')?supportHandler:handler)(webRequest);
       res.writeHead(reply.status,Object.fromEntries([...reply.headers,...Object.entries(security)]));
       if(reply.body){for await(const chunk of reply.body){if(!res.write(chunk))await once(res,'drain')}}
       res.end();return;

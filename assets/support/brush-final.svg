@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 400 30"
+preserveAspectRatio="none">
+
+<path d="
+M5 24
+Q84 9 190 6
+Q302 1 395 12
+L398 14
+Q285 6 190 11
+Q82 17 8 29
+L1 27Z"
+fill="#ce3441"/>
+
+<path d="
+M7 24
+Q170 -1 363 10
+Q170 4 7 27Z"
+fill="#ed5151"
+opacity=".6"/>
+
+</svg>

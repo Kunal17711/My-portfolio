@@ -7,14 +7,19 @@
     "dev": "node scripts/dev-server.mjs",
     "test:ai": "node --test tests/assistant.test.mjs",
     "test:build": "node --test tests/build.test.mjs",
-    "test:music": "node --test tests/music.test.mjs tests/cinematic-lyrics.test.mjs"
+    "test:music": "node --test tests/music.test.mjs tests/cinematic-lyrics.test.mjs",
+    "test:support": "node --test tests/support.test.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "lightningcss": "^1.33.0",
     "postcss": "^8.5.33",
     "terser": "^5.51.4"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
   }
 }

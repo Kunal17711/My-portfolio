@@ -1143,6 +1143,13 @@ export default {
       "name": "Contact Kunal Builds",
       "description": "For project inquiries, share goals, required pages or screens, timelines and references. Email: kkunaall10@gmail.com.",
       "route": "/contact/"
+    },
+    {
+      "type": "support",
+      "id": "support",
+      "name": "Buy Me a Coffee — Support Kunal Builds",
+      "description": "The approved coffee support experience is at /support/ on heyitskunal.vercel.app. Voluntary support is for independent development, not physical coffee, charity or a tax-deductible donation. The page reports current checkout availability. Do not claim live payments are enabled; merchant activation, credentials and genuine test-mode verification are required before live activation. Payment and privacy queries: kkunaall10@gmail.com.",
+      "route": "/support/"
     }
   ]
 };

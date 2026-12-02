@@ -65,7 +65,7 @@ export async function versionAssets(directory) {
   const scripts=[...home.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(match=>match[1].replace(/^\//,''));
   const jsFiles=files.filter(file=>file.endsWith('.js'));
   // Dynamic dependencies are hashed before their importing controllers.
-  jsFiles.sort((a,b)=>(/(?:ai-orb|cinematic-lyrics)\.js$/.test(a)?-1:0)-(/(?:ai-orb|cinematic-lyrics)\.js$/.test(b)?-1:0));
+  jsFiles.sort((a,b)=>(/(?:ai-orb|cinematic-lyrics|support-page)\.js$/.test(a)?-1:0)-(/(?:ai-orb|cinematic-lyrics|support-page)\.js$/.test(b)?-1:0));
   for(const file of jsFiles)emit(file,rewrite(read(file)));
   const runtime=`window.KB_ASSETS=${JSON.stringify(mediaAssets)};window.KB_ASSET=value=>{const key='/'+String(value).replace(/^\\//,'');return window.KB_ASSETS[key]||value};`;
   const runtimeUrl=emit('asset-runtime.js',runtime);
@@ -98,7 +98,7 @@ export async function versionAssets(directory) {
       html=html.replace('</head>',`<link rel="preload" href="${assets['/assets/fonts/VT323-Regular.woff2']}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${criticalUrl}"></head>`);
       const controller=assets['/music-controller.js'];
       html=html.replace('</body>',`<script src="${bootUrl}" defer></script>${controller?`<script src="${controller}" type="module"></script>`:''}<script src="${assets['/intro.js']}" defer></script></body>`);
-    }else if(/<script[^>]+src=/.test(html)) {
+    }else if(file!=='support/index.html'&&/<script[^>]+src=/.test(html)) {
       html=html.replace(/(<script[^>]+src=)/,`<script src="${runtimeUrl}" defer></script>$1`);
     }
     fs.writeFileSync(path.join(directory,file),rewrite(html));

@@ -683,9 +683,11 @@ document.addEventListener("keydown", event => {
 // CLOCK
 
 function updateClock() {
-
-    $("clock").textContent =
-        new Date().toLocaleTimeString("en-GB");
+    const now=new Date();
+    // Match the existing local HH:MM:SS display without constructing a locale
+    // formatter on first paint and again on every clock tick.
+    $("clock").textContent=[now.getHours(),now.getMinutes(),now.getSeconds()]
+        .map(value=>String(value).padStart(2,'0')).join(':');
 
 }
 

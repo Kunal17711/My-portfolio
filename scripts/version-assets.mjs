@@ -78,8 +78,8 @@ export async function versionAssets(directory) {
     let bootStarted=false;
     const start=()=>{if(bootStarted)return;bootStarted=true;setTimeout(async()=>{
       try {const scripts=${JSON.stringify(plan)};
-        for(const url of scripts){const hint=document.createElement('link');hint.rel='preload';hint.as='script';hint.href=url;hint.fetchPriority='low';document.head.append(hint)}
-        await loadStyle(${JSON.stringify(homeStyle)});for(const url of scripts){await idle();await loadScript(url)}
+        const hints=document.createDocumentFragment();for(const url of scripts){const hint=document.createElement('link');hint.rel='preload';hint.as='script';hint.href=url;hint.fetchPriority='low';hints.append(hint)}document.head.append(hints);
+        await loadStyle(${JSON.stringify(homeStyle)});for(const url of scripts){await idle();await loadScript(url);if(window.KB_UNIVERSE_READY)await window.KB_UNIVERSE_READY}
         const deadline=performance.now()+15000;while(!window.KB_PAGE){if(performance.now()>deadline)throw new Error('Page initialization timeout');await new Promise(resolve=>setTimeout(resolve,20))}resolveReady();
       }catch{rejectReady(new Error('Portfolio resources could not be loaded. Please reload.'))}
     },150)};

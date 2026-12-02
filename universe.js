@@ -1,5 +1,5 @@
 ﻿
-(() => {
+window.KB_UNIVERSE_READY = (async () => {
 
     "use strict";
 
@@ -288,11 +288,11 @@
 
     const fragment = document.createDocumentFragment();
 
-    visibleProjects.forEach((project,index) => {
+    for (const [index,project] of visibleProjects.entries()) {
 
         const position = slots[index];
 
-        if (!position) return;
+        if (!position) continue;
 
         const preview = screenshotFor(project);
 
@@ -436,8 +436,10 @@
         tile.appendChild(inner);
 
         fragment.appendChild(tile);
-
-    });
+        // This finite startup batch yields to input/rendering while the green
+        // invitation is visible. The final card order and positions are exact.
+        if (index % 8 === 7) await new Promise(resolve => setTimeout(resolve,0));
+    }
 
     world.appendChild(fragment);
 

@@ -151,7 +151,6 @@
       link.addEventListener('click',event=>{
         if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
         event.preventDefault();event.stopPropagation();closeAssistant();
-        if(item.route==='/contact/'){location.assign(item.route);return}
         const projectId=typeof item.projectId==='string'&&/^[a-z0-9-]{2,80}$/.test(item.projectId)?item.projectId:'';
         if(typeof window.KB_NAVIGATE==='function'){
           window.KB_NAVIGATE(item.route);

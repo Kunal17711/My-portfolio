@@ -1,10 +1,52 @@
 // One native media element owns playback. No decoded buffers, animation clock,
 // fallback Audio instances, or per-track listener registration are needed.
 export const MUSIC_TRACKS = Object.freeze([
-    Object.freeze({id:'audio1',src:'/assets/audio/audiio1.mp3',cues:'/assets/lyrics/audio1.json',label:'Favourite track 1'}),
-    Object.freeze({id:'audio2',src:'/assets/audio/audiio2.mp3',cues:'/assets/lyrics/audio2.json',label:'Sunflower — Post Malone & Swae Lee'}),
-    Object.freeze({id:'audio3',src:'/assets/audio/audio3.mp3',cues:'/assets/lyrics/audio3.json',label:'Dancin (Krono Remix) — Aaron Smith ft. Luvli'})
+    Object.freeze({id:'audio1',src:'/assets/audio/audiio1.mp3',cues:'/assets/lyrics/audio1.json',duration:220.195,audioSha256:'87073d73844a5a5eb8725fbaa00fa6cb3dadd53576b67c1de72d8ae91b48cdfd',label:'Favourite track 1'}),
+    Object.freeze({id:'audio2',src:'/assets/audio/audiio2.mp3',cues:'/assets/lyrics/audio2.json',duration:158.04,audioSha256:'bfcc05d0067855f4c488af92353864bf36aef8dac0702ce96094300b8a9f807a',label:'Sunflower — Post Malone & Swae Lee'}),
+    Object.freeze({id:'audio3',src:'/assets/audio/audio3.mp3',cues:'/assets/lyrics/audio3.json',duration:243.229,audioSha256:'0f93e26ee0aff5385ade0dc3109a156702b63ce0ec415e550376e6589609c86a',label:'Dancin (Krono Remix) — Aaron Smith ft. Luvli'})
 ]);
+
+// A gap in text is never evidence of an instrumental. Only independently
+// classified intervals can enter that state; legacy cue files remain unknown.
+export function approvedTimeline(data, track) {
+    if(!data || data.approved!==true || data.trackId!==track.id)return null;
+    const duration=Number(data.version===3?data.duration:(data.duration??track.duration));
+    if(!Number.isFinite(duration)||duration<=0||duration>3600||track.duration&&Math.abs(duration-track.duration)>.35)return null;
+    if(data.version!==3){
+        const lines=approvedCues(data,track.id);
+        return lines.length?Object.freeze({duration,segments:lines.map((line,ordinal)=>Object.freeze({...line,type:'vocal',ordinal})),visual:visualCuesFor(lines)}):null;
+    }
+    if(!Array.isArray(data.segments)||!data.segments.length||data.segments.length>3000||!data.audioSha256||!/^[a-f0-9]{64}$/.test(data.audioSha256)||track.audioSha256&&data.audioSha256!==track.audioSha256)return null;
+    let previousEnd=0;const segments=[],visual=[];
+    for(const segment of data.segments){
+        if(!Number.isFinite(segment.start)||!Number.isFinite(segment.end)||segment.start<previousEnd||segment.end<=segment.start||segment.end>duration||!['vocal','instrumental','unknown'].includes(segment.type))return null;
+        if(segment.type==='instrumental'&&(!segment.evidence?.method||segment.evidence?.verified!==true))return null;
+        let row={start:segment.start,end:segment.end,type:segment.type,ordinal:segments.length};
+        if(segment.type==='vocal'){
+            const parsed=approvedCues({approved:true,trackId:track.id,cues:[segment]},track.id)[0];
+            if(!parsed)return null;
+            row={...row,...parsed,energy:Number.isFinite(segment.energy)?Math.max(0,Math.min(1,segment.energy)):.5,section:typeof segment.section==='string'?segment.section.slice(0,32):'vocal'};
+            // Larger measured groups give motion room to settle. Word timestamps
+            // stay untouched; only the last visible word may hold across <=320ms.
+            const groups=[];
+            if(row.words){
+                for(let i=0;i<row.words.length;){
+                    const group=[row.words[i++]];
+                    while(i<row.words.length&&group.length<4&&row.words[i].start-group.at(-1).end<=.32&&row.words[i].end-group[0].start<=2.4&&group.map(w=>w.text).join(' ').length+row.words[i].text.length<23)group.push(row.words[i++]);
+                    const start=Math.max(row.start,group[0].start),end=Math.min(row.end,group.at(-1).end);
+                    if(end>start)groups.push({start,end,text:group.map(word=>word.text).join(' '),wordTimed:true});
+                }
+            }else groups.push({...row,wordTimed:false});
+            for(let i=0;i<groups.length;i++){
+                const group=groups[i],upcoming=groups[i+1]?.start??row.end;
+                const end=upcoming-group.end<=.32?upcoming:group.end;
+                visual.push(Object.freeze({...group,end,ordinal:visual.length,segment:row.ordinal,energy:row.energy,section:row.section}));
+            }
+        }
+        segments.push(Object.freeze(row));previousEnd=segment.end;
+    }
+    return Object.freeze({duration,segments,visual});
+}
 
 export function approvedCues(data, trackId) {
     if (!data || data.approved !== true || data.trackId !== trackId || !Array.isArray(data.cues) || data.cues.length > 3000) return [];
@@ -75,7 +117,7 @@ export function createMusicController(audio, options = {}) {
     const connection = options.connection || win?.navigator?.connection;
     const subscribers = new Set(), holds = new Set(), failed = new Set(), cueCache = new Map();
     let index = 0, enabled = false, intent = false, disposed = false, generation = 0;
-    let status = '', cues = [], activeCue = -1, cueRequest, preparation, preparedIndex = -1;
+    let status = '', cues = [], timeline, activeCue = '', cueRequest, preparation, preparedIndex = -1, timelineGeneration=0;
     let typography, typographyRequest, typographyFailed=false, observer, syncTimer, lastSyncClock=-1, buffering=false;
     const listeners = [];
     audio.loop = false;
@@ -100,7 +142,7 @@ export function createMusicController(audio, options = {}) {
     function notify() { const snapshot=getState(); for(const callback of subscribers) callback(snapshot); }
     function clearTypography() {
         clearTimeout(syncTimer);syncTimer=undefined;
-        activeCue = -1;
+        activeCue = '';
         typography?.hide();
     }
     function visible() {
@@ -110,10 +152,11 @@ export function createMusicController(audio, options = {}) {
             !doc.documentElement.classList.contains('kb-ai-active') && (win?.location.pathname || '/') === '/';
     }
     function prepareTypography(){
-        if(typography || typographyRequest || typographyFailed || !cues.length || !enabled || !doc || !win)return;
-        typographyRequest=import('/assets/js/cinematic-lyrics.js').then(module=>{
+        if(typography || typographyRequest || typographyFailed || !timeline || !enabled || !doc || !win)return;
+        const create=options.createTypography||((parameters)=>import('/assets/js/cinematic-lyrics.js').then(module=>module.createCinematicLyrics(parameters)));
+        typographyRequest=Promise.resolve().then(()=>{
             if(disposed || !enabled)return null;
-            return module.createCinematicLyrics({document:doc,window:win});
+            return create({document:doc,window:win,onInvalidate:()=>{activeCue='';synchronizeTypography();}});
         }).then(presentation=>{
             if(!presentation){if(enabled)typographyFailed=true;return;}
             if(disposed){presentation.dispose();return;}
@@ -122,34 +165,41 @@ export function createMusicController(audio, options = {}) {
     }
     function synchronizeTypography(timerTick=false) {
         clearTimeout(syncTimer);syncTimer=undefined;
-        if (!cues.length || !visible()) { clearTypography();return; }
+        if (!timeline || !visible()) { clearTypography();return; }
         if(!typography){prepareTypography();return;}
-        const seconds=audio.currentTime,next=cueAt(cues,seconds),progressed=seconds!==lastSyncClock;lastSyncClock=seconds;
-        if(next!==activeCue){
-            if(next===-1){typography.leave();activeCue=-1;}else{typography.show(cues[next],seconds,index);activeCue=next;}
+        const seconds=audio.currentTime,segmentIndex=cueAt(timeline.segments,seconds),segment=timeline.segments[segmentIndex];
+        const next=segment?.type==='vocal'?cueAt(cues,seconds):-1,progressed=seconds!==lastSyncClock;lastSyncClock=seconds;
+        const key=index+':'+segmentIndex+':'+next;
+        if(key!==activeCue){
+            if(segment?.type==='instrumental')typography.instrumental(segment,seconds,index);
+            else if(next>=0)typography.show(cues[next],seconds,index);
+            else if(segment?.type==='vocal')typography.leave();
+            else typography.unknown();
+            activeCue=key;
         }
         // One short-lived boundary timeout supplements native timeupdate. Each
         // callback rereads currentTime; a stalled clock never spins a timer.
         if(timerTick===true&&!progressed)return;
-        const upcoming=next>=0?cues[next].end:cues[nextCueAfter(cues,seconds)]?.start;
+        const upcoming=Math.min(segment?.end??Infinity,next>=0?cues[next].end:cues[nextCueAfter(cues,seconds)]?.start??Infinity,timeline.segments[nextCueAfter(timeline.segments,seconds)]?.start??Infinity);
         const remaining=(upcoming-seconds)/(audio.playbackRate||1);
         if(remaining>0&&remaining<=.8)syncTimer=setTimeout(()=>synchronizeTypography(true),Math.max(40,remaining*1000));
     }
     async function loadCues() {
-        cueRequest?.abort();cues=[];clearTypography();
-        const track=tracks[index];
-        if (cueCache.has(track.id)) { cues=cueCache.get(track.id);prepareTypography();synchronizeTypography();return; }
+        cueRequest?.abort();cues=[];timeline=undefined;clearTypography();
+        const track=tracks[index],attempt=++timelineGeneration;
+        if (cueCache.has(track.id)) { timeline=cueCache.get(track.id);cues=timeline?.visual||[];prepareTypography();synchronizeTypography();return; }
         if (!fetcher || !track.cues) return;
         const request=new AbortController();cueRequest=request;
         try {
             const response=await fetcher(track.cues,{signal:request.signal,credentials:'same-origin'});
             if (!response.ok) return;
             const length=Number(response.headers.get('content-length'));
-            if(length>256000)return;
-            const data=await response.json();
-            if(request.signal.aborted || disposed)return;
-            const approved=visualCuesFor(approvedCues(data,track.id));cueCache.set(track.id,approved);
-            if(tracks[index].id===track.id){cues=approved;prepareTypography();synchronizeTypography();}
+            if(length>512000)return;
+            const body=await response.text();if(body.length>512000)return;
+            const data=JSON.parse(body);
+            if(request.signal.aborted || disposed || !enabled || attempt!==timelineGeneration)return;
+            const approved=approvedTimeline(data,track);cueCache.set(track.id,approved);
+            if(tracks[index].id===track.id){timeline=approved;cues=approved?.visual||[];prepareTypography();synchronizeTypography();}
         } catch { /* Missing or unapproved text never prevents music playback. */ }
         finally { if(cueRequest===request)cueRequest=undefined; }
     }
@@ -216,7 +266,7 @@ export function createMusicController(audio, options = {}) {
         intent=false;generation++;audio.pause();cancelPreparation();clearTypography();notify();
     }
     function disable() {
-        pause();enabled=false;cueRequest?.abort();cueRequest=undefined;cues=[];
+        pause();enabled=false;timelineGeneration++;cueRequest?.abort();cueRequest=undefined;cues=[];timeline=undefined;
         audio.removeAttribute('src');audio.preload='none';audio.load();savePreference();notify();
     }
     function step(direction) {
@@ -247,6 +297,7 @@ export function createMusicController(audio, options = {}) {
         if(mediaSession)for(const action of ['play','pause','nexttrack','previoustrack','seekto'])try{mediaSession.setActionHandler(action,null);}catch{}
     }
     return Object.freeze({play,pause,disable,next:()=>step(1),previous:()=>step(-1),setVolume,seek,suspend,resume,getState,
+        getVisualDiagnostics:()=>typography?.diagnostics()||null,
         toggle:()=>intent?pause():play(),subscribe(callback){subscribers.add(callback);callback(getState());return()=>subscribers.delete(callback);},dispose});
 }
 

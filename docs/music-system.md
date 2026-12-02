@@ -4,11 +4,21 @@ The owner confirmed publication/streaming rights for the three supplied tracks
 and display rights on 2 December 2026. The owner then requested automatic song
 captions and restored the original paragraph before the music invitation.
 The supplied songs were transcribed in a one-time server-side preparation step,
-with a second transcription used to check word/timing agreement. Low-confidence
-and instrumental hallucinations are omitted; high-confidence primary words can
-be retained despite a second-pass disagreement. These are partial automatic
+with independent decoding windows used to check word/timing agreement. V3 also
+uses offline small.en and a local vocal-isolation analysis pass. Low-confidence
+and instrumental hallucinations are omitted. These remain partial automatic
 captions, not an official or human-verified lyric transcript. Nothing is transcribed
 in the visitor's browser, and the site's AI backend is unchanged.
+
+For Dancin, the owner additionally authorized a web search for corrected text.
+Wording was cross-checked against the explicitly LyricFind-licensed
+[reference](https://www.paroles-musique.com/paroles-Aaron-Smith-Dancin-lyrics,p8597300),
+then forced-aligned independently against the supplied mix and the offline vocal
+stem. No web LRC timestamps or replacement audio were used: this file has a long
+video intro and its vocal sequence differs from ordinary release timestamps.
+The resulting file has 73 aligned vocal lines / 375 words. These are automatic
+audio-conditioned timing estimates, with dual-source differences in the audit,
+rather than a claim of perfect human-certified word alignment.
 
 `music-controller.js` owns the sole persistent `#audio` element. Its fixed order
 is `audiio1.mp3`, `audiio2.mp3`, `audio3.mp3`, then the first track again. The
@@ -29,18 +39,27 @@ remain intact in the original `E:\Kunal-Builds\assets\audio` directory.
 
 ## Supplying timed text
 
-Edit the corresponding `assets/lyrics/audio1.json`, `audio2.json` or
-`audio3.json`. Use its exact track ID, `approved: true`, and sorted,
-nonoverlapping cues with `start` and `end` in seconds and `text` containing only
-material approved for display. Cues must satisfy `0 <= start < end`; endpoints
-are exclusive. Text is rendered with `textContent`, never HTML. Empty,
-unapproved, malformed or mismatched configurations stay inactive.
+Edit the corresponding `assets/lyrics/audio1.json`, `audio2.json` or `audio3.json`.
+V3 has `version:3`, the exact `trackId`, `approved:true`, actual `duration`, the
+SHA256 of the matching delivery MP3, and sorted nonoverlapping `segments` in
+seconds. Segment types are `vocal`, `instrumental` and `unknown`. Vocals include
+authorized `text` and optional `words`. Instrumental segments require explicit
+`evidence.method` and `evidence.verified:true`; missing words never prove that a
+section is instrumental. Unknown intervals contain no invented text or dots.
+Endpoints are exclusive and cannot exceed the audio duration. Mismatched track,
+audio hash, duration or invalid intervals fail closed while music keeps playing.
+Every lyric is inserted as Text-node data, never HTML. Legacy cue files still
+parse but never infer instrumental sections from their gaps.
 
-Optional `words` entries retain the existing transcription's word timestamp
-estimates. Their text must reconstruct the original line, and their bounds must
-validate. The original line text and line intervals are preserved. Valid word
-estimates produce one- or two-word visual groups; lines without usable word data
-remain line-synchronized. No word timings are interpolated or invented.
+Optional `words` entries contain independently prepared automatic timing
+estimates. Their text must reconstruct the phrase and bounds must validate.
+One to four words share a composition, based on actual duration, gaps and text
+length; no word timings are interpolated. The final visible word can hold across
+a gap up to 320ms to prevent flicker. Longer unclassified gaps remain blank.
+Offline full-mix RMS percentiles are decorative intensity hints. Section IDs
+are explicitly 32-second indexing blocks, not asserted chorus/emotion labels.
+No beat timings are invented. Human certification of transcription/timing is
+separate from browser audio-clock synchronization.
 
 The player reads the native audio clock on `timeupdate`/seek. Binary search
 selects a cue. One bounded timeout near a cue boundary supplements native media
@@ -61,15 +80,46 @@ and the complete project viewport uses z=4. The existing glass/scanline/vignette
 layers remain at 20–23, branding/navigation at 30/35, music at 46, and the AI root
 outside the scene at 180. Cards and video therefore always occlude the lettering.
 
-Two reused text elements use deterministic center, left, right, full-width and
-occasional rotated editorial compositions. Static grey-beige gradient lettering,
-60–260px responsive type and bounded opacity/transform animations replace the
-foreground caption strip. There is no text background box, padding, border,
-shadow, blur, per-frame script, audio analyser or new WebGL context. The layer
-has `pointer-events:none` and `aria-hidden:true`. Text mutates only on cue changes.
+Two reused phrase containers each allocate at most twelve reusable text pieces.
+The twelve presets are impact, outline, echo, sliced, vertical, mixed scale,
+extended, skewed, gradient, editorial, character reveal and masked reveal. Echo
+and slicing use at most three pieces; short character reveals use at most twelve.
+Transforms and opacity animate through finite native Web Animations. Masks are
+static, gradients never animate, completed animations are cancelled and removed
+from the active set. Font-derived advance widths fit phrases without a per-frame
+layout measurement. At the owner's visual refinement request, all phrase words
+stay on one baseline at a smaller size. The whole line fits the safe width around
+its anchor; mixed-scale and editorial tokens are arranged in a row. Existing
+entrance, slicing, echo, outline, rotation and character animations remain.
+
+Instrumentals have three background dots, with CSS-only 1500ms sequential scale
+and opacity pulses. They hide immediately at vocals and stop on pause, unknown
+state, inactive home, hidden tabs and AI expansion. Buffering is a separate
+inactive state and never pretends to be an instrumental. There is no caption
+box, heavy framework, blur, audio analyser or additional WebGL context. The layer
+has `pointer-events:none` and `aria-hidden:true`. Compositions update at cue/state
+changes, never on every frame.
+
+The high/balanced/low quality governor measures bounded 1.2-second frame bursts
+(at most 72 callbacks, at least 12 seconds apart). Two sustained slow samples
+lower quality; recovery needs four good samples and a 45-second cooldown.
+Balanced mode reduces echo/slice pieces; low mode uses a single piece with simple
+fades. Reduced motion removes entrance motion and dot pulsing. Measurements stop
+with inactive visuals; no permanent profiling loop runs. Audio timing and audio
+quality are never changed by this governor. Native animation instances, resize
+observers, media-query listeners and scheduling are cleaned up on disposal.
+
+The reference study used public MIT Codrops sources (TextCharacterAnimations,
+RepetitiveTypography, SlicedTextEffect, TextClipScroll and
+OnScrollTypographyAnimations), isolated outside this repository. Suitable
+techniques were implemented independently; none of their GSAP, SplitText,
+Lenis, WebGL code or dependencies is shipped. Study evidence and source licenses
+are recorded with the release report on E:.
 Internal pages, the assistant and hidden tabs suspend text selection. Returning
 resynchronizes with the current media position. The build hashes cue files and
 all three audio assets with their final bytes.
+Aborted requests also carry a track-generation guard, so a late old-track
+response cannot overwrite a new timeline even if transport cancellation races.
 
 ## Controls and lifecycle
 

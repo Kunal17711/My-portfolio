@@ -1,539 +1,3107 @@
 {
-  "version": 1,
-  "trackId": "audio3",
+  "version": 3,
   "approved": true,
-  "source": "automatic transcription of owner-supplied licensed audio; confidence filtering and second-pass timing checks; uncertain portions omitted",
-  "wordTimingSource": "Existing ASR word timestamp estimates from the supplied audio; no interpolated word timings",
-  "cues": [
+  "trackId": "audio3",
+  "audioFile": "audio3.mp3",
+  "audioSha256": "0f93e26ee0aff5385ade0dc3109a156702b63ce0ec415e550376e6589609c86a",
+  "duration": 243.229025,
+  "source": "Owner-authorized supplied MP3; wording cross-checked with LyricFind-licensed https://www.paroles-musique.com/paroles-Aaron-Smith-Dancin-lyrics,p8597300; actual mix and offline isolated vocal stem separately forced-aligned using existing small.en cross-attention DTW. No web LRC timestamps reused. Automatic estimates, not human certification.",
+  "sectionsSource": "Lyric section order matched to the actual supplied audio by independent ASR and forced alignment; energy is measured full-mix RMS, not emotion or beat analysis.",
+  "segments": [
     {
-      "start": 60,
-      "end": 62.607,
+      "start": 0,
+      "end": 58.8,
+      "type": "instrumental",
+      "evidence": {
+        "method": "offline-vocal-isolation-plus-independent-ASR-and-audio-event-review",
+        "verified": true,
+        "confidence": "automatic evidence, not human certification"
+      }
+    },
+    {
+      "start": 58.8,
+      "end": 60.36,
+      "type": "unknown"
+    },
+    {
+      "start": 60.36,
+      "end": 63.62,
+      "type": "vocal",
       "text": "We were meant to be",
+      "section": "verse-0",
+      "energy": 0.344,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.58
+      },
       "words": [
         {
-          "start": 60,
-          "end": 60.64,
+          "start": 60.36,
+          "end": 60.62,
           "text": "We"
         },
         {
-          "start": 60.64,
-          "end": 61.44,
+          "start": 60.62,
+          "end": 61.34,
           "text": "were"
         },
         {
-          "start": 61.427,
-          "end": 61.807,
+          "start": 61.34,
+          "end": 61.66,
           "text": "meant"
         },
         {
-          "start": 61.807,
-          "end": 62.047,
+          "start": 61.66,
+          "end": 62.02,
           "text": "to"
         },
         {
-          "start": 62.047,
-          "end": 62.487,
+          "start": 62.02,
+          "end": 63.62,
           "text": "be"
         }
       ]
     },
     {
-      "start": 63.587,
-      "end": 67.087,
+      "start": 63.62,
+      "end": 68.22,
+      "type": "vocal",
       "text": "Dancing in the moonlight",
+      "section": "verse-0",
+      "energy": 0.525,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.58
+      },
       "words": [
         {
-          "start": 63.587,
-          "end": 64.807,
+          "start": 63.62,
+          "end": 64.72,
           "text": "Dancing"
         },
         {
-          "start": 64.807,
-          "end": 65.787,
+          "start": 64.72,
+          "end": 65.82,
           "text": "in"
         },
         {
-          "start": 65.787,
-          "end": 66.027,
+          "start": 65.82,
+          "end": 66.04,
           "text": "the"
         },
         {
-          "start": 66.027,
-          "end": 66.967,
+          "start": 66.04,
+          "end": 68.22,
           "text": "moonlight"
         }
       ]
     },
     {
-      "start": 68.347,
-      "end": 71.547,
+      "start": 68.22,
+      "end": 72,
+      "type": "vocal",
       "text": "Gazing at the stars so bright",
+      "section": "verse-0",
+      "energy": 0.762,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
       "words": [
         {
-          "start": 68.347,
-          "end": 68.947,
+          "start": 68.22,
+          "end": 69.02,
           "text": "Gazing"
         },
         {
-          "start": 68.947,
-          "end": 69.807,
+          "start": 69.02,
+          "end": 69.84,
           "text": "at"
         },
         {
-          "start": 69.807,
-          "end": 70.087,
+          "start": 69.84,
+          "end": 70.04,
           "text": "the"
         },
         {
-          "start": 70.087,
-          "end": 70.467,
+          "start": 70.04,
+          "end": 70.42,
           "text": "stars"
         },
         {
-          "start": 70.467,
-          "end": 71.027,
+          "start": 70.42,
+          "end": 71.06,
           "text": "so"
         },
         {
-          "start": 71.027,
-          "end": 71.427,
+          "start": 71.06,
+          "end": 72,
           "text": "bright"
         }
       ]
     },
     {
-      "start": 72.327,
-      "end": 75.087,
+      "start": 72,
+      "end": 75.32,
+      "type": "vocal",
       "text": "Holding you until the sunrise",
+      "section": "verse-0",
+      "energy": 0.795,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.14
+      },
       "words": [
         {
-          "start": 72.327,
-          "end": 73.007,
+          "start": 72,
+          "end": 73.02,
           "text": "Holding"
         },
         {
-          "start": 73.007,
-          "end": 73.327,
+          "start": 73.02,
+          "end": 73.38,
           "text": "you"
         },
         {
-          "start": 73.327,
-          "end": 73.727,
+          "start": 73.38,
+          "end": 73.82,
           "text": "until"
         },
         {
-          "start": 73.727,
-          "end": 74.067,
+          "start": 73.82,
+          "end": 74.08,
           "text": "the"
         },
         {
-          "start": 74.067,
-          "end": 74.967,
+          "start": 74.08,
+          "end": 75.32,
           "text": "sunrise"
         }
       ]
     },
     {
-      "start": 75.607,
-      "end": 78.787,
+      "start": 75.32,
+      "end": 78.94,
+      "type": "vocal",
       "text": "Sleeping until the midnight",
+      "section": "verse-0",
+      "energy": 0.525,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.28
+      },
       "words": [
         {
-          "start": 75.607,
-          "end": 76.767,
+          "start": 75.32,
+          "end": 76.8,
           "text": "Sleeping"
         },
         {
-          "start": 76.767,
-          "end": 77.847,
+          "start": 76.8,
+          "end": 77.86,
           "text": "until"
         },
         {
-          "start": 77.847,
-          "end": 78.047,
+          "start": 77.86,
+          "end": 78.12,
           "text": "the"
         },
         {
-          "start": 78.047,
-          "end": 78.667,
+          "start": 78.12,
+          "end": 78.94,
           "text": "midnight"
         }
       ]
     },
     {
-      "start": 80.327,
-      "end": 81.627,
-      "text": "Get up on the",
+      "start": 78.94,
+      "end": 79.8,
+      "type": "unknown"
+    },
+    {
+      "start": 79.8,
+      "end": 82.08,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-1",
+      "energy": 0.525,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.1
+      },
       "words": [
         {
-          "start": 80.327,
-          "end": 80.587,
+          "start": 79.8,
+          "end": 80.64,
           "text": "Get"
         },
         {
-          "start": 80.587,
-          "end": 80.967,
+          "start": 80.64,
+          "end": 80.8,
           "text": "up"
         },
         {
-          "start": 80.967,
-          "end": 81.327,
+          "start": 80.8,
+          "end": 81.24,
           "text": "on"
         },
         {
-          "start": 81.327,
-          "end": 81.507,
+          "start": 81.24,
+          "end": 81.54,
           "text": "the"
+        },
+        {
+          "start": 81.54,
+          "end": 82.08,
+          "text": "floor"
         }
       ]
     },
     {
-      "start": 112.247,
-      "end": 115.787,
-      "text": "Every time when I look in your eyes",
+      "start": 82.08,
+      "end": 84.38,
+      "type": "vocal",
+      "text": "Dancing all night long",
+      "section": "hook-1",
+      "energy": 0.705,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
       "words": [
         {
-          "start": 112.247,
-          "end": 112.847,
-          "text": "Every"
+          "start": 82.08,
+          "end": 82.68,
+          "text": "Dancing"
         },
         {
-          "start": 112.847,
-          "end": 113.487,
-          "text": "time"
+          "start": 82.68,
+          "end": 83.16,
+          "text": "all"
         },
         {
-          "start": 113.487,
-          "end": 113.847,
+          "start": 83.16,
+          "end": 83.52,
+          "text": "night"
+        },
+        {
+          "start": 83.52,
+          "end": 84.38,
+          "text": "long"
+        }
+      ]
+    },
+    {
+      "start": 84.38,
+      "end": 86.1,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-1",
+      "energy": 0.615,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 84.38,
+          "end": 84.64,
+          "text": "Get"
+        },
+        {
+          "start": 84.64,
+          "end": 84.88,
+          "text": "up"
+        },
+        {
+          "start": 84.88,
+          "end": 85.18,
+          "text": "on"
+        },
+        {
+          "start": 85.18,
+          "end": 85.52,
+          "text": "the"
+        },
+        {
+          "start": 85.52,
+          "end": 86.1,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 86.1,
+      "end": 88.08,
+      "type": "vocal",
+      "text": "Dancing till the break of dawn",
+      "section": "hook-1",
+      "energy": 0.623,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
+      "words": [
+        {
+          "start": 86.1,
+          "end": 86.62,
+          "text": "Dancing"
+        },
+        {
+          "start": 86.62,
+          "end": 87,
+          "text": "till"
+        },
+        {
+          "start": 87,
+          "end": 87.16,
+          "text": "the"
+        },
+        {
+          "start": 87.16,
+          "end": 87.36,
+          "text": "break"
+        },
+        {
+          "start": 87.36,
+          "end": 87.56,
+          "text": "of"
+        },
+        {
+          "start": 87.56,
+          "end": 88.08,
+          "text": "dawn"
+        }
+      ]
+    },
+    {
+      "start": 88.08,
+      "end": 90.14,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-1",
+      "energy": 0.82,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
+      "words": [
+        {
+          "start": 88.08,
+          "end": 88.62,
+          "text": "Get"
+        },
+        {
+          "start": 88.62,
+          "end": 88.84,
+          "text": "up"
+        },
+        {
+          "start": 88.84,
+          "end": 89.2,
+          "text": "on"
+        },
+        {
+          "start": 89.2,
+          "end": 89.54,
+          "text": "the"
+        },
+        {
+          "start": 89.54,
+          "end": 90.14,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 90.14,
+      "end": 92.14,
+      "type": "vocal",
+      "text": "Dancing till the break of dawn",
+      "section": "hook-1",
+      "energy": 0.639,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.1
+      },
+      "words": [
+        {
+          "start": 90.14,
+          "end": 90.58,
+          "text": "Dancing"
+        },
+        {
+          "start": 90.58,
+          "end": 90.98,
+          "text": "till"
+        },
+        {
+          "start": 90.98,
+          "end": 91.14,
+          "text": "the"
+        },
+        {
+          "start": 91.14,
+          "end": 91.28,
+          "text": "break"
+        },
+        {
+          "start": 91.28,
+          "end": 91.54,
+          "text": "of"
+        },
+        {
+          "start": 91.54,
+          "end": 92.14,
+          "text": "dawn"
+        }
+      ]
+    },
+    {
+      "start": 92.14,
+      "end": 94.18,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-1",
+      "energy": 0.516,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.2
+      },
+      "words": [
+        {
+          "start": 92.14,
+          "end": 92.7,
+          "text": "Get"
+        },
+        {
+          "start": 92.7,
+          "end": 93.06,
+          "text": "up"
+        },
+        {
+          "start": 93.06,
+          "end": 93.32,
+          "text": "on"
+        },
+        {
+          "start": 93.32,
+          "end": 93.58,
+          "text": "the"
+        },
+        {
+          "start": 93.58,
+          "end": 94.18,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 94.18,
+      "end": 95.06,
+      "type": "vocal",
+      "text": "Dancing",
+      "section": "hook-1",
+      "energy": 0.5,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.18
+      },
+      "words": [
+        {
+          "start": 94.18,
+          "end": 95.06,
+          "text": "Dancing"
+        }
+      ]
+    },
+    {
+      "start": 95.06,
+      "end": 95.7,
+      "type": "unknown"
+    },
+    {
+      "start": 95.7,
+      "end": 98.16,
+      "type": "vocal",
+      "text": "Dancing is what to do",
+      "section": "chorus-2",
+      "energy": 0.525,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 95.7,
+          "end": 96.72,
+          "text": "Dancing"
+        },
+        {
+          "start": 96.72,
+          "end": 97.1,
+          "text": "is"
+        },
+        {
+          "start": 97.1,
+          "end": 97.32,
+          "text": "what"
+        },
+        {
+          "start": 97.32,
+          "end": 97.56,
+          "text": "to"
+        },
+        {
+          "start": 97.56,
+          "end": 98.16,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 98.16,
+      "end": 100.12,
+      "type": "vocal",
+      "text": "Dancing's when I think of you",
+      "section": "chorus-2",
+      "energy": 0.926,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 98.16,
+          "end": 98.9,
+          "text": "Dancing's"
+        },
+        {
+          "start": 98.9,
+          "end": 99.06,
           "text": "when"
         },
         {
-          "start": 113.847,
-          "end": 114.087,
+          "start": 99.06,
+          "end": 99.2,
           "text": "I"
         },
         {
-          "start": 114.087,
-          "end": 114.367,
+          "start": 99.2,
+          "end": 99.34,
+          "text": "think"
+        },
+        {
+          "start": 99.34,
+          "end": 99.58,
+          "text": "of"
+        },
+        {
+          "start": 99.58,
+          "end": 100.12,
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "start": 100.12,
+      "end": 102.04,
+      "type": "vocal",
+      "text": "Dancing's what clears my soul",
+      "section": "chorus-2",
+      "energy": 0.877,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 100.12,
+          "end": 100.82,
+          "text": "Dancing's"
+        },
+        {
+          "start": 100.82,
+          "end": 101.04,
+          "text": "what"
+        },
+        {
+          "start": 101.04,
+          "end": 101.3,
+          "text": "clears"
+        },
+        {
+          "start": 101.3,
+          "end": 101.58,
+          "text": "my"
+        },
+        {
+          "start": 101.58,
+          "end": 102.04,
+          "text": "soul"
+        }
+      ]
+    },
+    {
+      "start": 102.04,
+      "end": 104.06,
+      "type": "vocal",
+      "text": "Dancing's what makes me whole",
+      "section": "chorus-2",
+      "energy": 0.869,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 102.04,
+          "end": 102.86,
+          "text": "Dancing's"
+        },
+        {
+          "start": 102.86,
+          "end": 103.02,
+          "text": "what"
+        },
+        {
+          "start": 103.02,
+          "end": 103.28,
+          "text": "makes"
+        },
+        {
+          "start": 103.28,
+          "end": 103.56,
+          "text": "me"
+        },
+        {
+          "start": 103.56,
+          "end": 104.06,
+          "text": "whole"
+        }
+      ]
+    },
+    {
+      "start": 104.06,
+      "end": 106.26,
+      "type": "vocal",
+      "text": "Dancing is what to do",
+      "section": "chorus-2",
+      "energy": 0.943,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 104.06,
+          "end": 104.6,
+          "text": "Dancing"
+        },
+        {
+          "start": 104.6,
+          "end": 105.08,
+          "text": "is"
+        },
+        {
+          "start": 105.08,
+          "end": 105.34,
+          "text": "what"
+        },
+        {
+          "start": 105.34,
+          "end": 105.58,
+          "text": "to"
+        },
+        {
+          "start": 105.58,
+          "end": 106.26,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 106.26,
+      "end": 108.16,
+      "type": "vocal",
+      "text": "Dancing's when I think of you",
+      "section": "chorus-2",
+      "energy": 0.975,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 106.26,
+          "end": 106.84,
+          "text": "Dancing's"
+        },
+        {
+          "start": 106.84,
+          "end": 107.08,
+          "text": "when"
+        },
+        {
+          "start": 107.08,
+          "end": 107.3,
+          "text": "I"
+        },
+        {
+          "start": 107.3,
+          "end": 107.4,
+          "text": "think"
+        },
+        {
+          "start": 107.4,
+          "end": 107.58,
+          "text": "of"
+        },
+        {
+          "start": 107.58,
+          "end": 108.16,
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "start": 108.16,
+      "end": 110.1,
+      "type": "vocal",
+      "text": "Dancing's what clears my soul",
+      "section": "chorus-2",
+      "energy": 0.869,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0
+      },
+      "words": [
+        {
+          "start": 108.16,
+          "end": 108.86,
+          "text": "Dancing's"
+        },
+        {
+          "start": 108.86,
+          "end": 109.06,
+          "text": "what"
+        },
+        {
+          "start": 109.06,
+          "end": 109.3,
+          "text": "clears"
+        },
+        {
+          "start": 109.3,
+          "end": 109.56,
+          "text": "my"
+        },
+        {
+          "start": 109.56,
+          "end": 110.1,
+          "text": "soul"
+        }
+      ]
+    },
+    {
+      "start": 110.1,
+      "end": 112.06,
+      "type": "vocal",
+      "text": "Dancing's what makes me whole",
+      "section": "chorus-2",
+      "energy": 0.77,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 110.1,
+          "end": 110.88,
+          "text": "Dancing's"
+        },
+        {
+          "start": 110.88,
+          "end": 111.02,
+          "text": "what"
+        },
+        {
+          "start": 111.02,
+          "end": 111.3,
+          "text": "makes"
+        },
+        {
+          "start": 111.3,
+          "end": 111.56,
+          "text": "me"
+        },
+        {
+          "start": 111.56,
+          "end": 112.06,
+          "text": "whole"
+        }
+      ]
+    },
+    {
+      "start": 112.06,
+      "end": 116.1,
+      "type": "vocal",
+      "text": "Every time when I look in your eyes",
+      "section": "verse-3",
+      "energy": 0.705,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.14
+      },
+      "words": [
+        {
+          "start": 112.06,
+          "end": 112.84,
+          "text": "Every"
+        },
+        {
+          "start": 112.84,
+          "end": 113.48,
+          "text": "time"
+        },
+        {
+          "start": 113.48,
+          "end": 113.86,
+          "text": "when"
+        },
+        {
+          "start": 113.86,
+          "end": 114.1,
+          "text": "I"
+        },
+        {
+          "start": 114.1,
+          "end": 114.36,
           "text": "look"
         },
         {
-          "start": 114.367,
-          "end": 114.607,
+          "start": 114.36,
+          "end": 114.6,
           "text": "in"
         },
         {
-          "start": 114.607,
-          "end": 114.807,
+          "start": 114.6,
+          "end": 114.86,
           "text": "your"
         },
         {
-          "start": 114.807,
-          "end": 115.667,
+          "start": 114.86,
+          "end": 116.1,
           "text": "eyes"
         }
       ]
     },
     {
-      "start": 116.107,
-      "end": 118.907,
-      "text": "I smile with pride, happy that you were",
+      "start": 116.1,
+      "end": 120,
+      "type": "vocal",
+      "text": "I smile with pride happy that you're mine",
+      "section": "verse-3",
+      "energy": 0.615,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.14
+      },
       "words": [
         {
-          "start": 116.107,
-          "end": 116.567,
+          "start": 116.1,
+          "end": 116.58,
           "text": "I"
         },
         {
-          "start": 116.567,
-          "end": 116.867,
+          "start": 116.58,
+          "end": 116.8,
           "text": "smile"
         },
         {
-          "start": 116.867,
-          "end": 117.107,
+          "start": 116.8,
+          "end": 117.06,
           "text": "with"
         },
         {
-          "start": 117.107,
-          "end": 117.687,
-          "text": "pride,"
+          "start": 117.06,
+          "end": 117.56,
+          "text": "pride"
         },
         {
-          "start": 117.687,
-          "end": 118.027,
+          "start": 117.56,
+          "end": 118.06,
           "text": "happy"
         },
         {
-          "start": 118.027,
-          "end": 118.347,
+          "start": 118.06,
+          "end": 118.34,
           "text": "that"
         },
         {
-          "start": 118.347,
-          "end": 118.607,
-          "text": "you"
+          "start": 118.34,
+          "end": 118.7,
+          "text": "you're"
         },
         {
-          "start": 118.607,
-          "end": 118.787,
-          "text": "were"
+          "start": 118.7,
+          "end": 120,
+          "text": "mine"
         }
       ]
     },
     {
-      "start": 120.527,
-      "end": 123.695,
-      "text": "Joy and love, your love is true, I",
+      "start": 120,
+      "end": 123.96,
+      "type": "vocal",
+      "text": "Joy in love your love is true I know",
+      "section": "verse-3",
+      "energy": 0.746,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
       "words": [
         {
-          "start": 120.527,
-          "end": 121.167,
+          "start": 120,
+          "end": 121.06,
           "text": "Joy"
         },
         {
-          "start": 121.167,
-          "end": 121.647,
-          "text": "and"
+          "start": 121.06,
+          "end": 121.58,
+          "text": "in"
         },
         {
-          "start": 121.647,
-          "end": 122.407,
-          "text": "love,"
-        },
-        {
-          "start": 122.407,
-          "end": 122.567,
-          "text": "your"
-        },
-        {
-          "start": 122.575,
-          "end": 122.815,
+          "start": 121.58,
+          "end": 122.14,
           "text": "love"
         },
         {
-          "start": 122.815,
-          "end": 123.095,
+          "start": 122.14,
+          "end": 122.56,
+          "text": "your"
+        },
+        {
+          "start": 122.56,
+          "end": 122.84,
+          "text": "love"
+        },
+        {
+          "start": 122.84,
+          "end": 123.06,
           "text": "is"
         },
         {
-          "start": 123.095,
-          "end": 123.495,
-          "text": "true,"
+          "start": 123.06,
+          "end": 123.32,
+          "text": "true"
         },
         {
-          "start": 123.495,
-          "end": 123.575,
+          "start": 123.32,
+          "end": 123.58,
           "text": "I"
+        },
+        {
+          "start": 123.58,
+          "end": 123.96,
+          "text": "know"
         }
       ]
     },
     {
-      "start": 123.695,
-      "end": 126.215,
-      "text": "know You are the best thing that has",
+      "start": 123.96,
+      "end": 127.08,
+      "type": "vocal",
+      "text": "You are the best thing that has happened to me",
+      "section": "verse-3",
+      "energy": 0.516,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
       "words": [
         {
-          "start": 123.575,
-          "end": 123.855,
-          "text": "know"
-        },
-        {
-          "start": 123.975,
-          "end": 124.555,
+          "start": 123.96,
+          "end": 124.56,
           "text": "You"
         },
         {
-          "start": 124.555,
-          "end": 124.815,
+          "start": 124.56,
+          "end": 124.84,
           "text": "are"
         },
         {
-          "start": 124.815,
-          "end": 125.035,
+          "start": 124.84,
+          "end": 125.06,
           "text": "the"
         },
         {
-          "start": 125.035,
-          "end": 125.375,
+          "start": 125.06,
+          "end": 125.34,
           "text": "best"
         },
         {
-          "start": 125.375,
-          "end": 125.595,
+          "start": 125.34,
+          "end": 125.56,
           "text": "thing"
         },
         {
-          "start": 125.595,
-          "end": 125.875,
+          "start": 125.56,
+          "end": 125.86,
           "text": "that"
         },
         {
-          "start": 125.875,
-          "end": 126.095,
+          "start": 125.86,
+          "end": 126.1,
           "text": "has"
-        }
-      ]
-    },
-    {
-      "start": 126.215,
-      "end": 127.155,
-      "text": "happened to me,",
-      "words": [
+        },
         {
-          "start": 126.095,
-          "end": 126.475,
+          "start": 126.1,
+          "end": 126.5,
           "text": "happened"
         },
         {
-          "start": 126.475,
-          "end": 126.795,
+          "start": 126.5,
+          "end": 126.84,
           "text": "to"
         },
         {
-          "start": 126.795,
-          "end": 127.035,
-          "text": "me,"
+          "start": 126.84,
+          "end": 127.08,
+          "text": "me"
         }
       ]
     },
     {
-      "start": 127.155,
-      "end": 130.855,
-      "text": "Get up on the floor, dancing",
+      "start": 127.08,
+      "end": 127.8,
+      "type": "unknown"
+    },
+    {
+      "start": 127.8,
+      "end": 130.06,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-4",
+      "energy": 0.525,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
       "words": [
         {
-          "start": 127.075,
-          "end": 128.555,
+          "start": 127.8,
+          "end": 128.64,
           "text": "Get"
         },
         {
-          "start": 128.555,
-          "end": 128.915,
+          "start": 128.64,
+          "end": 128.82,
           "text": "up"
         },
         {
-          "start": 128.915,
-          "end": 129.235,
+          "start": 128.82,
+          "end": 129.24,
           "text": "on"
         },
         {
-          "start": 129.235,
-          "end": 129.515,
+          "start": 129.24,
+          "end": 129.54,
           "text": "the"
         },
         {
-          "start": 129.515,
-          "end": 130.355,
-          "text": "floor,"
-        },
-        {
-          "start": 130.355,
-          "end": 130.735,
-          "text": "dancing"
+          "start": 129.54,
+          "end": 130.06,
+          "text": "floor"
         }
       ]
     },
     {
-      "start": 130.855,
-      "end": 131.735,
-      "text": "on the",
+      "start": 130.06,
+      "end": 132.36,
+      "type": "vocal",
+      "text": "Dancing all night long",
+      "section": "hook-4",
+      "energy": 0.705,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
       "words": [
         {
-          "start": 130.735,
-          "end": 131.295,
-          "text": "on"
+          "start": 130.06,
+          "end": 130.68,
+          "text": "Dancing"
         },
         {
-          "start": 131.295,
-          "end": 131.615,
-          "text": "the"
+          "start": 130.68,
+          "end": 131.16,
+          "text": "all"
+        },
+        {
+          "start": 131.16,
+          "end": 131.5,
+          "text": "night"
+        },
+        {
+          "start": 131.5,
+          "end": 132.36,
+          "text": "long"
         }
       ]
     },
     {
-      "start": 136.295,
-      "end": 139.235,
-      "text": "Get up on the floor, dancing to the",
+      "start": 132.36,
+      "end": 134.1,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-4",
+      "energy": 0.615,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
       "words": [
         {
-          "start": 136.295,
-          "end": 136.575,
+          "start": 132.36,
+          "end": 132.64,
           "text": "Get"
         },
         {
-          "start": 136.575,
-          "end": 136.935,
+          "start": 132.64,
+          "end": 132.86,
           "text": "up"
         },
         {
-          "start": 136.935,
-          "end": 137.175,
+          "start": 132.86,
+          "end": 133.18,
           "text": "on"
         },
         {
-          "start": 137.175,
-          "end": 137.535,
+          "start": 133.18,
+          "end": 133.52,
           "text": "the"
         },
         {
-          "start": 137.535,
-          "end": 138.375,
-          "text": "floor,"
+          "start": 133.52,
+          "end": 134.1,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 134.1,
+      "end": 136.1,
+      "type": "vocal",
+      "text": "Dancing till the break of dawn",
+      "section": "hook-4",
+      "energy": 0.639,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 134.1,
+          "end": 134.62,
+          "text": "Dancing"
         },
         {
-          "start": 138.375,
-          "end": 138.675,
-          "text": "dancing"
+          "start": 134.62,
+          "end": 135,
+          "text": "till"
         },
         {
-          "start": 138.675,
-          "end": 138.995,
+          "start": 135,
+          "end": 135.16,
+          "text": "the"
+        },
+        {
+          "start": 135.16,
+          "end": 135.36,
+          "text": "break"
+        },
+        {
+          "start": 135.36,
+          "end": 135.54,
+          "text": "of"
+        },
+        {
+          "start": 135.54,
+          "end": 136.1,
+          "text": "dawn"
+        }
+      ]
+    },
+    {
+      "start": 136.1,
+      "end": 138.16,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-4",
+      "energy": 0.852,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 136.1,
+          "end": 136.62,
+          "text": "Get"
+        },
+        {
+          "start": 136.62,
+          "end": 136.88,
+          "text": "up"
+        },
+        {
+          "start": 136.88,
+          "end": 137.2,
+          "text": "on"
+        },
+        {
+          "start": 137.2,
+          "end": 137.54,
+          "text": "the"
+        },
+        {
+          "start": 137.54,
+          "end": 138.16,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 138.16,
+      "end": 140.14,
+      "type": "vocal",
+      "text": "Dancing till the break of dawn",
+      "section": "hook-4",
+      "energy": 0.648,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
+      "words": [
+        {
+          "start": 138.16,
+          "end": 138.58,
+          "text": "Dancing"
+        },
+        {
+          "start": 138.58,
+          "end": 138.96,
+          "text": "till"
+        },
+        {
+          "start": 138.96,
+          "end": 139.14,
+          "text": "the"
+        },
+        {
+          "start": 139.14,
+          "end": 139.3,
+          "text": "break"
+        },
+        {
+          "start": 139.3,
+          "end": 139.54,
+          "text": "of"
+        },
+        {
+          "start": 139.54,
+          "end": 140.14,
+          "text": "dawn"
+        }
+      ]
+    },
+    {
+      "start": 140.14,
+      "end": 142.18,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-4",
+      "energy": 0.516,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.2
+      },
+      "words": [
+        {
+          "start": 140.14,
+          "end": 140.7,
+          "text": "Get"
+        },
+        {
+          "start": 140.7,
+          "end": 141.08,
+          "text": "up"
+        },
+        {
+          "start": 141.08,
+          "end": 141.34,
+          "text": "on"
+        },
+        {
+          "start": 141.34,
+          "end": 141.56,
+          "text": "the"
+        },
+        {
+          "start": 141.56,
+          "end": 142.18,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 142.18,
+      "end": 143.06,
+      "type": "vocal",
+      "text": "Dancing",
+      "section": "hook-4",
+      "energy": 0.516,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.16
+      },
+      "words": [
+        {
+          "start": 142.18,
+          "end": 143.06,
+          "text": "Dancing"
+        }
+      ]
+    },
+    {
+      "start": 143.06,
+      "end": 144,
+      "type": "unknown"
+    },
+    {
+      "start": 144,
+      "end": 146.18,
+      "type": "vocal",
+      "text": "Dancing is what to do",
+      "section": "chorus-5",
+      "energy": 0.926,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 144,
+          "end": 144.78,
+          "text": "Dancing"
+        },
+        {
+          "start": 144.78,
+          "end": 145.1,
+          "text": "is"
+        },
+        {
+          "start": 145.1,
+          "end": 145.34,
+          "text": "what"
+        },
+        {
+          "start": 145.34,
+          "end": 145.56,
           "text": "to"
         },
         {
-          "start": 138.995,
-          "end": 139.115,
-          "text": "the"
+          "start": 145.56,
+          "end": 146.18,
+          "text": "do"
         }
       ]
     },
     {
-      "start": 140.235,
-      "end": 143.375,
-      "text": "Get up on the floor, dancing",
+      "start": 146.18,
+      "end": 148.14,
+      "type": "vocal",
+      "text": "Dancing's when I think of you",
+      "section": "chorus-5",
+      "energy": 0.943,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
       "words": [
         {
-          "start": 140.235,
-          "end": 140.675,
+          "start": 146.18,
+          "end": 146.88,
+          "text": "Dancing's"
+        },
+        {
+          "start": 146.88,
+          "end": 147.04,
+          "text": "when"
+        },
+        {
+          "start": 147.04,
+          "end": 147.16,
+          "text": "I"
+        },
+        {
+          "start": 147.16,
+          "end": 147.34,
+          "text": "think"
+        },
+        {
+          "start": 147.34,
+          "end": 147.56,
+          "text": "of"
+        },
+        {
+          "start": 147.56,
+          "end": 148.14,
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "start": 148.14,
+      "end": 150.06,
+      "type": "vocal",
+      "text": "Dancing's what clears my soul",
+      "section": "chorus-5",
+      "energy": 0.918,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 148.14,
+          "end": 148.82,
+          "text": "Dancing's"
+        },
+        {
+          "start": 148.82,
+          "end": 149.04,
+          "text": "what"
+        },
+        {
+          "start": 149.04,
+          "end": 149.3,
+          "text": "clears"
+        },
+        {
+          "start": 149.3,
+          "end": 149.56,
+          "text": "my"
+        },
+        {
+          "start": 149.56,
+          "end": 150.06,
+          "text": "soul"
+        }
+      ]
+    },
+    {
+      "start": 150.06,
+      "end": 152.06,
+      "type": "vocal",
+      "text": "Dancing's what makes me whole",
+      "section": "chorus-5",
+      "energy": 0.926,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 150.06,
+          "end": 150.86,
+          "text": "Dancing's"
+        },
+        {
+          "start": 150.86,
+          "end": 151.02,
+          "text": "what"
+        },
+        {
+          "start": 151.02,
+          "end": 151.28,
+          "text": "makes"
+        },
+        {
+          "start": 151.28,
+          "end": 151.58,
+          "text": "me"
+        },
+        {
+          "start": 151.58,
+          "end": 152.06,
+          "text": "whole"
+        }
+      ]
+    },
+    {
+      "start": 152.06,
+      "end": 154.26,
+      "type": "vocal",
+      "text": "Dancing is what to do",
+      "section": "chorus-5",
+      "energy": 0.984,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 152.06,
+          "end": 152.6,
+          "text": "Dancing"
+        },
+        {
+          "start": 152.6,
+          "end": 153.08,
+          "text": "is"
+        },
+        {
+          "start": 153.08,
+          "end": 153.34,
+          "text": "what"
+        },
+        {
+          "start": 153.34,
+          "end": 153.6,
+          "text": "to"
+        },
+        {
+          "start": 153.6,
+          "end": 154.26,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 154.26,
+      "end": 156.22,
+      "type": "vocal",
+      "text": "Dancing's when I think of you",
+      "section": "chorus-5",
+      "energy": 0.992,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 154.26,
+          "end": 154.86,
+          "text": "Dancing's"
+        },
+        {
+          "start": 154.86,
+          "end": 155.04,
+          "text": "when"
+        },
+        {
+          "start": 155.04,
+          "end": 155.32,
+          "text": "I"
+        },
+        {
+          "start": 155.32,
+          "end": 155.4,
+          "text": "think"
+        },
+        {
+          "start": 155.4,
+          "end": 155.58,
+          "text": "of"
+        },
+        {
+          "start": 155.58,
+          "end": 156.22,
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "start": 156.22,
+      "end": 158.12,
+      "type": "vocal",
+      "text": "Dancing's what clears my soul",
+      "section": "chorus-5",
+      "energy": 0.705,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 156.22,
+          "end": 156.84,
+          "text": "Dancing's"
+        },
+        {
+          "start": 156.84,
+          "end": 157.04,
+          "text": "what"
+        },
+        {
+          "start": 157.04,
+          "end": 157.28,
+          "text": "clears"
+        },
+        {
+          "start": 157.28,
+          "end": 157.56,
+          "text": "my"
+        },
+        {
+          "start": 157.56,
+          "end": 158.12,
+          "text": "soul"
+        }
+      ]
+    },
+    {
+      "start": 158.12,
+      "end": 160.06,
+      "type": "vocal",
+      "text": "Dancing's what makes me whole",
+      "section": "chorus-5",
+      "energy": 0.492,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 158.12,
+          "end": 158.88,
+          "text": "Dancing's"
+        },
+        {
+          "start": 158.88,
+          "end": 159.02,
+          "text": "what"
+        },
+        {
+          "start": 159.02,
+          "end": 159.3,
+          "text": "makes"
+        },
+        {
+          "start": 159.3,
+          "end": 159.58,
+          "text": "me"
+        },
+        {
+          "start": 159.58,
+          "end": 160.06,
+          "text": "whole"
+        }
+      ]
+    },
+    {
+      "start": 160.06,
+      "end": 162.02,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-6",
+      "energy": 0.377,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
+      "words": [
+        {
+          "start": 160.06,
+          "end": 160.64,
           "text": "Get"
         },
         {
-          "start": 140.675,
-          "end": 140.955,
+          "start": 160.64,
+          "end": 160.82,
           "text": "up"
         },
         {
-          "start": 140.955,
-          "end": 141.275,
+          "start": 160.82,
+          "end": 161.2,
           "text": "on"
         },
         {
-          "start": 141.275,
-          "end": 141.535,
+          "start": 161.2,
+          "end": 161.48,
           "text": "the"
         },
         {
-          "start": 141.535,
-          "end": 142.695,
-          "text": "floor,"
-        },
-        {
-          "start": 142.695,
-          "end": 143.255,
-          "text": "dancing"
+          "start": 161.48,
+          "end": 162.02,
+          "text": "floor"
         }
       ]
+    },
+    {
+      "start": 162.02,
+      "end": 164.32,
+      "type": "vocal",
+      "text": "Dancing all night long",
+      "section": "hook-6",
+      "energy": 0.361,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
+      "words": [
+        {
+          "start": 162.02,
+          "end": 162.7,
+          "text": "Dancing"
+        },
+        {
+          "start": 162.7,
+          "end": 163.14,
+          "text": "all"
+        },
+        {
+          "start": 163.14,
+          "end": 163.5,
+          "text": "night"
+        },
+        {
+          "start": 163.5,
+          "end": 164.32,
+          "text": "long"
+        }
+      ]
+    },
+    {
+      "start": 164.32,
+      "end": 166.06,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-6",
+      "energy": 0.377,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
+      "words": [
+        {
+          "start": 164.32,
+          "end": 164.64,
+          "text": "Get"
+        },
+        {
+          "start": 164.64,
+          "end": 164.86,
+          "text": "up"
+        },
+        {
+          "start": 164.86,
+          "end": 165.16,
+          "text": "on"
+        },
+        {
+          "start": 165.16,
+          "end": 165.5,
+          "text": "the"
+        },
+        {
+          "start": 165.5,
+          "end": 166.06,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 166.06,
+      "end": 168.12,
+      "type": "vocal",
+      "text": "Dancing till the break of dawn",
+      "section": "hook-6",
+      "energy": 0.377,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 166.06,
+          "end": 166.64,
+          "text": "Dancing"
+        },
+        {
+          "start": 166.64,
+          "end": 167,
+          "text": "till"
+        },
+        {
+          "start": 167,
+          "end": 167.16,
+          "text": "the"
+        },
+        {
+          "start": 167.16,
+          "end": 167.3,
+          "text": "break"
+        },
+        {
+          "start": 167.3,
+          "end": 167.56,
+          "text": "of"
+        },
+        {
+          "start": 167.56,
+          "end": 168.12,
+          "text": "dawn"
+        }
+      ]
+    },
+    {
+      "start": 168.12,
+      "end": 170.22,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-6",
+      "energy": 0.361,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 168.12,
+          "end": 168.64,
+          "text": "Get"
+        },
+        {
+          "start": 168.64,
+          "end": 168.82,
+          "text": "up"
+        },
+        {
+          "start": 168.82,
+          "end": 169.24,
+          "text": "on"
+        },
+        {
+          "start": 169.24,
+          "end": 169.56,
+          "text": "the"
+        },
+        {
+          "start": 169.56,
+          "end": 170.22,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 170.22,
+      "end": 172.12,
+      "type": "vocal",
+      "text": "Dancing till the break of dawn",
+      "section": "hook-6",
+      "energy": 0.352,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
+      "words": [
+        {
+          "start": 170.22,
+          "end": 170.64,
+          "text": "Dancing"
+        },
+        {
+          "start": 170.64,
+          "end": 171,
+          "text": "till"
+        },
+        {
+          "start": 171,
+          "end": 171.14,
+          "text": "the"
+        },
+        {
+          "start": 171.14,
+          "end": 171.3,
+          "text": "break"
+        },
+        {
+          "start": 171.3,
+          "end": 171.5,
+          "text": "of"
+        },
+        {
+          "start": 171.5,
+          "end": 172.12,
+          "text": "dawn"
+        }
+      ]
+    },
+    {
+      "start": 172.12,
+      "end": 174.2,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-6",
+      "energy": 0.377,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.16
+      },
+      "words": [
+        {
+          "start": 172.12,
+          "end": 172.68,
+          "text": "Get"
+        },
+        {
+          "start": 172.68,
+          "end": 172.94,
+          "text": "up"
+        },
+        {
+          "start": 172.94,
+          "end": 173.32,
+          "text": "on"
+        },
+        {
+          "start": 173.32,
+          "end": 173.6,
+          "text": "the"
+        },
+        {
+          "start": 173.6,
+          "end": 174.2,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 174.2,
+      "end": 175.22,
+      "type": "vocal",
+      "text": "Dancing",
+      "section": "hook-6",
+      "energy": 0.418,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.16
+      },
+      "words": [
+        {
+          "start": 174.2,
+          "end": 175.22,
+          "text": "Dancing"
+        }
+      ]
+    },
+    {
+      "start": 175.22,
+      "end": 175.7,
+      "type": "unknown"
+    },
+    {
+      "start": 175.7,
+      "end": 178.02,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-7",
+      "energy": 0.418,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 175.7,
+          "end": 176.64,
+          "text": "Get"
+        },
+        {
+          "start": 176.64,
+          "end": 176.8,
+          "text": "up"
+        },
+        {
+          "start": 176.8,
+          "end": 177.2,
+          "text": "on"
+        },
+        {
+          "start": 177.2,
+          "end": 177.52,
+          "text": "the"
+        },
+        {
+          "start": 177.52,
+          "end": 178.02,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 178.02,
+      "end": 180.44,
+      "type": "vocal",
+      "text": "Dancing all night long",
+      "section": "hook-7",
+      "energy": 0.418,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.08
+      },
+      "words": [
+        {
+          "start": 178.02,
+          "end": 178.64,
+          "text": "Dancing"
+        },
+        {
+          "start": 178.64,
+          "end": 179.14,
+          "text": "all"
+        },
+        {
+          "start": 179.14,
+          "end": 179.52,
+          "text": "night"
+        },
+        {
+          "start": 179.52,
+          "end": 180.44,
+          "text": "long"
+        }
+      ]
+    },
+    {
+      "start": 180.44,
+      "end": 182.04,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-7",
+      "energy": 0.418,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 180.44,
+          "end": 180.64,
+          "text": "Get"
+        },
+        {
+          "start": 180.64,
+          "end": 180.84,
+          "text": "up"
+        },
+        {
+          "start": 180.84,
+          "end": 181.18,
+          "text": "on"
+        },
+        {
+          "start": 181.18,
+          "end": 181.48,
+          "text": "the"
+        },
+        {
+          "start": 181.48,
+          "end": 182.04,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 182.04,
+      "end": 184.1,
+      "type": "vocal",
+      "text": "Dancing till the break of dawn",
+      "section": "hook-7",
+      "energy": 0.434,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.1
+      },
+      "words": [
+        {
+          "start": 182.04,
+          "end": 182.56,
+          "text": "Dancing"
+        },
+        {
+          "start": 182.56,
+          "end": 183,
+          "text": "till"
+        },
+        {
+          "start": 183,
+          "end": 183.18,
+          "text": "the"
+        },
+        {
+          "start": 183.18,
+          "end": 183.34,
+          "text": "break"
+        },
+        {
+          "start": 183.34,
+          "end": 183.52,
+          "text": "of"
+        },
+        {
+          "start": 183.52,
+          "end": 184.1,
+          "text": "dawn"
+        }
+      ]
+    },
+    {
+      "start": 184.1,
+      "end": 186.22,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-7",
+      "energy": 0.451,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 184.1,
+          "end": 184.64,
+          "text": "Get"
+        },
+        {
+          "start": 184.64,
+          "end": 184.8,
+          "text": "up"
+        },
+        {
+          "start": 184.8,
+          "end": 185.18,
+          "text": "on"
+        },
+        {
+          "start": 185.18,
+          "end": 185.56,
+          "text": "the"
+        },
+        {
+          "start": 185.56,
+          "end": 186.22,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 186.22,
+      "end": 188.12,
+      "type": "vocal",
+      "text": "Dancing till the break of dawn",
+      "section": "hook-7",
+      "energy": 0.451,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.1
+      },
+      "words": [
+        {
+          "start": 186.22,
+          "end": 186.6,
+          "text": "Dancing"
+        },
+        {
+          "start": 186.6,
+          "end": 187,
+          "text": "till"
+        },
+        {
+          "start": 187,
+          "end": 187.16,
+          "text": "the"
+        },
+        {
+          "start": 187.16,
+          "end": 187.3,
+          "text": "break"
+        },
+        {
+          "start": 187.3,
+          "end": 187.52,
+          "text": "of"
+        },
+        {
+          "start": 187.52,
+          "end": 188.12,
+          "text": "dawn"
+        }
+      ]
+    },
+    {
+      "start": 188.12,
+      "end": 190.22,
+      "type": "vocal",
+      "text": "Get up on the floor",
+      "section": "hook-7",
+      "energy": 0.467,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.1
+      },
+      "words": [
+        {
+          "start": 188.12,
+          "end": 188.68,
+          "text": "Get"
+        },
+        {
+          "start": 188.68,
+          "end": 188.9,
+          "text": "up"
+        },
+        {
+          "start": 188.9,
+          "end": 189.24,
+          "text": "on"
+        },
+        {
+          "start": 189.24,
+          "end": 189.58,
+          "text": "the"
+        },
+        {
+          "start": 189.58,
+          "end": 190.22,
+          "text": "floor"
+        }
+      ]
+    },
+    {
+      "start": 190.22,
+      "end": 191.18,
+      "type": "vocal",
+      "text": "Dancing",
+      "section": "hook-7",
+      "energy": 0.508,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 190.22,
+          "end": 191.18,
+          "text": "Dancing"
+        }
+      ]
+    },
+    {
+      "start": 191.18,
+      "end": 191.95,
+      "type": "unknown"
+    },
+    {
+      "start": 191.95,
+      "end": 194.19,
+      "type": "vocal",
+      "text": "Dancing is what to do",
+      "section": "chorus-8",
+      "energy": 0.525,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 191.95,
+          "end": 192.77,
+          "text": "Dancing"
+        },
+        {
+          "start": 192.77,
+          "end": 193.07,
+          "text": "is"
+        },
+        {
+          "start": 193.07,
+          "end": 193.31,
+          "text": "what"
+        },
+        {
+          "start": 193.31,
+          "end": 193.53,
+          "text": "to"
+        },
+        {
+          "start": 193.53,
+          "end": 194.19,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 194.19,
+      "end": 196.17,
+      "type": "vocal",
+      "text": "Dancing's when I think of you",
+      "section": "chorus-8",
+      "energy": 0.639,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 194.19,
+          "end": 194.89,
+          "text": "Dancing's"
+        },
+        {
+          "start": 194.89,
+          "end": 195.01,
+          "text": "when"
+        },
+        {
+          "start": 195.01,
+          "end": 195.15,
+          "text": "I"
+        },
+        {
+          "start": 195.15,
+          "end": 195.33,
+          "text": "think"
+        },
+        {
+          "start": 195.33,
+          "end": 195.59,
+          "text": "of"
+        },
+        {
+          "start": 195.59,
+          "end": 196.17,
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "start": 196.17,
+      "end": 198.05,
+      "type": "vocal",
+      "text": "Dancing's what clears my soul",
+      "section": "chorus-8",
+      "energy": 0.615,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 196.17,
+          "end": 196.85,
+          "text": "Dancing's"
+        },
+        {
+          "start": 196.85,
+          "end": 197.05,
+          "text": "what"
+        },
+        {
+          "start": 197.05,
+          "end": 197.33,
+          "text": "clears"
+        },
+        {
+          "start": 197.33,
+          "end": 197.57,
+          "text": "my"
+        },
+        {
+          "start": 197.57,
+          "end": 198.05,
+          "text": "soul"
+        }
+      ]
+    },
+    {
+      "start": 198.05,
+      "end": 200.09,
+      "type": "vocal",
+      "text": "Dancing's what makes me whole",
+      "section": "chorus-8",
+      "energy": 0.648,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 198.05,
+          "end": 198.85,
+          "text": "Dancing's"
+        },
+        {
+          "start": 198.85,
+          "end": 199.01,
+          "text": "what"
+        },
+        {
+          "start": 199.01,
+          "end": 199.31,
+          "text": "makes"
+        },
+        {
+          "start": 199.31,
+          "end": 199.55,
+          "text": "me"
+        },
+        {
+          "start": 199.55,
+          "end": 200.09,
+          "text": "whole"
+        }
+      ]
+    },
+    {
+      "start": 200.09,
+      "end": 202.23,
+      "type": "vocal",
+      "text": "Dancing is what to do",
+      "section": "chorus-8",
+      "energy": 0.713,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 200.09,
+          "end": 200.61,
+          "text": "Dancing"
+        },
+        {
+          "start": 200.61,
+          "end": 201.09,
+          "text": "is"
+        },
+        {
+          "start": 201.09,
+          "end": 201.33,
+          "text": "what"
+        },
+        {
+          "start": 201.33,
+          "end": 201.55,
+          "text": "to"
+        },
+        {
+          "start": 201.55,
+          "end": 202.23,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 202.23,
+      "end": 204.21,
+      "type": "vocal",
+      "text": "Dancing's when I think of you",
+      "section": "chorus-8",
+      "energy": 0.598,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 202.23,
+          "end": 202.87,
+          "text": "Dancing's"
+        },
+        {
+          "start": 202.87,
+          "end": 203.03,
+          "text": "when"
+        },
+        {
+          "start": 203.03,
+          "end": 203.31,
+          "text": "I"
+        },
+        {
+          "start": 203.31,
+          "end": 203.33,
+          "text": "think"
+        },
+        {
+          "start": 203.33,
+          "end": 203.59,
+          "text": "of"
+        },
+        {
+          "start": 203.59,
+          "end": 204.21,
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "start": 204.21,
+      "end": 206.11,
+      "type": "vocal",
+      "text": "Dancing's what clears my soul",
+      "section": "chorus-8",
+      "energy": 0.516,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 204.21,
+          "end": 204.85,
+          "text": "Dancing's"
+        },
+        {
+          "start": 204.85,
+          "end": 205.05,
+          "text": "what"
+        },
+        {
+          "start": 205.05,
+          "end": 205.29,
+          "text": "clears"
+        },
+        {
+          "start": 205.29,
+          "end": 205.55,
+          "text": "my"
+        },
+        {
+          "start": 205.55,
+          "end": 206.11,
+          "text": "soul"
+        }
+      ]
+    },
+    {
+      "start": 206.11,
+      "end": 208.07,
+      "type": "vocal",
+      "text": "Dancing's what makes me whole",
+      "section": "chorus-8",
+      "energy": 0.516,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0
+      },
+      "words": [
+        {
+          "start": 206.11,
+          "end": 206.87,
+          "text": "Dancing's"
+        },
+        {
+          "start": 206.87,
+          "end": 207.03,
+          "text": "what"
+        },
+        {
+          "start": 207.03,
+          "end": 207.29,
+          "text": "makes"
+        },
+        {
+          "start": 207.29,
+          "end": 207.57,
+          "text": "me"
+        },
+        {
+          "start": 207.57,
+          "end": 208.07,
+          "text": "whole"
+        }
+      ]
+    },
+    {
+      "start": 208.07,
+      "end": 210.21,
+      "type": "vocal",
+      "text": "Dancing is what to do",
+      "section": "chorus-9",
+      "energy": 0.787,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 208.07,
+          "end": 208.75,
+          "text": "Dancing"
+        },
+        {
+          "start": 208.75,
+          "end": 209.09,
+          "text": "is"
+        },
+        {
+          "start": 209.09,
+          "end": 209.31,
+          "text": "what"
+        },
+        {
+          "start": 209.31,
+          "end": 209.55,
+          "text": "to"
+        },
+        {
+          "start": 209.55,
+          "end": 210.21,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 210.21,
+      "end": 212.15,
+      "type": "vocal",
+      "text": "Dancing's when I think of you",
+      "section": "chorus-9",
+      "energy": 0.713,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.06
+      },
+      "words": [
+        {
+          "start": 210.21,
+          "end": 210.87,
+          "text": "Dancing's"
+        },
+        {
+          "start": 210.87,
+          "end": 211.01,
+          "text": "when"
+        },
+        {
+          "start": 211.01,
+          "end": 211.21,
+          "text": "I"
+        },
+        {
+          "start": 211.21,
+          "end": 211.35,
+          "text": "think"
+        },
+        {
+          "start": 211.35,
+          "end": 211.59,
+          "text": "of"
+        },
+        {
+          "start": 211.59,
+          "end": 212.15,
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "start": 212.15,
+      "end": 214.03,
+      "type": "vocal",
+      "text": "Dancing's what clears my soul",
+      "section": "chorus-9",
+      "energy": 0.615,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 212.15,
+          "end": 212.83,
+          "text": "Dancing's"
+        },
+        {
+          "start": 212.83,
+          "end": 213.03,
+          "text": "what"
+        },
+        {
+          "start": 213.03,
+          "end": 213.29,
+          "text": "clears"
+        },
+        {
+          "start": 213.29,
+          "end": 213.55,
+          "text": "my"
+        },
+        {
+          "start": 213.55,
+          "end": 214.03,
+          "text": "soul"
+        }
+      ]
+    },
+    {
+      "start": 214.03,
+      "end": 216.09,
+      "type": "vocal",
+      "text": "Dancing's what makes me whole",
+      "section": "chorus-9",
+      "energy": 0.615,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 214.03,
+          "end": 214.83,
+          "text": "Dancing's"
+        },
+        {
+          "start": 214.83,
+          "end": 215.01,
+          "text": "what"
+        },
+        {
+          "start": 215.01,
+          "end": 215.29,
+          "text": "makes"
+        },
+        {
+          "start": 215.29,
+          "end": 215.57,
+          "text": "me"
+        },
+        {
+          "start": 215.57,
+          "end": 216.09,
+          "text": "whole"
+        }
+      ]
+    },
+    {
+      "start": 216.09,
+      "end": 218.19,
+      "type": "vocal",
+      "text": "Dancing is what to do",
+      "section": "chorus-9",
+      "energy": 0.68,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 216.09,
+          "end": 216.59,
+          "text": "Dancing"
+        },
+        {
+          "start": 216.59,
+          "end": 217.09,
+          "text": "is"
+        },
+        {
+          "start": 217.09,
+          "end": 217.31,
+          "text": "what"
+        },
+        {
+          "start": 217.31,
+          "end": 217.53,
+          "text": "to"
+        },
+        {
+          "start": 217.53,
+          "end": 218.19,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 218.19,
+      "end": 220.17,
+      "type": "vocal",
+      "text": "Dancing's when I think of you",
+      "section": "chorus-9",
+      "energy": 0.697,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 218.19,
+          "end": 218.87,
+          "text": "Dancing's"
+        },
+        {
+          "start": 218.87,
+          "end": 219.05,
+          "text": "when"
+        },
+        {
+          "start": 219.05,
+          "end": 219.27,
+          "text": "I"
+        },
+        {
+          "start": 219.27,
+          "end": 219.35,
+          "text": "think"
+        },
+        {
+          "start": 219.35,
+          "end": 219.59,
+          "text": "of"
+        },
+        {
+          "start": 219.59,
+          "end": 220.17,
+          "text": "you"
+        }
+      ]
+    },
+    {
+      "start": 220.17,
+      "end": 222.09,
+      "type": "vocal",
+      "text": "Dancing's what clears my soul",
+      "section": "chorus-9",
+      "energy": 0.549,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.04
+      },
+      "words": [
+        {
+          "start": 220.17,
+          "end": 220.85,
+          "text": "Dancing's"
+        },
+        {
+          "start": 220.85,
+          "end": 221.05,
+          "text": "what"
+        },
+        {
+          "start": 221.05,
+          "end": 221.29,
+          "text": "clears"
+        },
+        {
+          "start": 221.29,
+          "end": 221.55,
+          "text": "my"
+        },
+        {
+          "start": 221.55,
+          "end": 222.09,
+          "text": "soul"
+        }
+      ]
+    },
+    {
+      "start": 222.09,
+      "end": 224.09,
+      "type": "vocal",
+      "text": "Dancing's what makes me whole",
+      "section": "chorus-9",
+      "energy": 0.451,
+      "evidence": {
+        "method": "offline-dual-source-forced-alignment",
+        "textSource": "LyricFind-licensed reference, authorized by owner",
+        "timing": "audio-conditioned automatic alignment; no web timestamps",
+        "secondPassMaxDelta": 0.02
+      },
+      "words": [
+        {
+          "start": 222.09,
+          "end": 222.87,
+          "text": "Dancing's"
+        },
+        {
+          "start": 222.87,
+          "end": 223.03,
+          "text": "what"
+        },
+        {
+          "start": 223.03,
+          "end": 223.29,
+          "text": "makes"
+        },
+        {
+          "start": 223.29,
+          "end": 223.59,
+          "text": "me"
+        },
+        {
+          "start": 223.59,
+          "end": 224.09,
+          "text": "whole"
+        }
+      ]
+    },
+    {
+      "start": 224.09,
+      "end": 243.229025,
+      "type": "unknown"
     }
-  ]
+  ],
+  "textReference": "https://www.paroles-musique.com/paroles-Aaron-Smith-Dancin-lyrics,p8597300",
+  "officialVideo": "https://www.youtube.com/watch?v=6Nb-prB-4P0"
 }

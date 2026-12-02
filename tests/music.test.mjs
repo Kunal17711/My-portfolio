@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createMusicController,MUSIC_TRACKS,approvedCues,cueAt,visualCuesFor} from '../music-controller.js';
+import {createMusicController,MUSIC_TRACKS,approvedCues,approvedTimeline,cueAt,visualCuesFor} from '../music-controller.js';
 
 class FakeAudio extends EventTarget {
     paused=true;ended=false;loop=true;preload='auto';currentTime=0;duration=10;volume=.3;error=null;plays=[];attributes=new Map();listeners=new Set();
@@ -103,8 +103,24 @@ test('all shipped caption files are active, valid and within their actual song d
     const durations=[220.19483,158.04,243.229025];
     for(const [index,track] of MUSIC_TRACKS.entries()){
         const data=JSON.parse(fs.readFileSync(new URL('..'+track.cues,import.meta.url),'utf8'));
-        const cues=approvedCues(data,track.id);
-        assert.ok(cues.length>0,track.id);assert.equal(cues.length,data.cues.length,track.id);
-        assert.ok(cues.every(cue=>cue.end<=durations[index]),track.id);
+        const timeline=approvedTimeline(data,track);
+        assert.ok(timeline?.visual.length>0,track.id);
+        assert.ok(timeline.segments.every(cue=>cue.end<=durations[index]),track.id);
     }
+});
+
+test('late old-track responses cannot overwrite a newer timeline, and unknown data never produces dots',async()=>{
+    const document=new EventTarget(),window=new EventTarget(),screen={matches:()=>false};
+    document.getElementById=id=>id==='screen'?screen:null;document.documentElement={classList:{contains:()=>false}};window.location={pathname:'/'};
+    const pending=[],visual=[];
+    const tracks=[{id:'one',src:'/one.mp3',cues:'/one.json',duration:10},{id:'two',src:'/two.mp3',cues:'/two.json',duration:10}];
+    const factory=async()=>Object.fromEntries(['hide','leave','unknown','instrumental','show','dispose'].map(name=>[name,(...args)=>visual.push({name,args})]));
+    const {audio,controller}=make({document,window,tracks,createTypography:factory,fetch:(url)=>new Promise(resolve=>pending.push({url,resolve}))});
+    await controller.play();await controller.next();assert.equal(pending.length,2);
+    const timeline=id=>({version:3,trackId:id,approved:true,duration:10,audioSha256:'a'.repeat(64),segments:[{start:0,end:4,type:'unknown'},{start:4,end:10,type:'vocal',text:id==='one'?'OLD TRACK':'CORRECT TRACK'}]});
+    pending[1].resolve(new Response(JSON.stringify(timeline('two'))));await new Promise(resolve=>setTimeout(resolve,10));
+    assert.ok(visual.some(e=>e.name==='unknown'));assert.equal(visual.some(e=>e.name==='instrumental'),false);
+    pending[0].resolve(new Response(JSON.stringify(timeline('one'))));await new Promise(resolve=>setTimeout(resolve,10));
+    controller.seek(5);assert.equal(visual.filter(e=>e.name==='show').at(-1).args[0].text,'CORRECT TRACK');assert.equal(visual.some(e=>e.name==='show'&&e.args[0].text==='OLD TRACK'),false);
+    controller.disable();assert.equal(audio.src,'');controller.dispose();
 });

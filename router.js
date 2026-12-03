@@ -15,7 +15,7 @@
             return `/${url.hash.slice(1)}/`;
         }
         const path = url.pathname.replace(/\/+$/, "") || "/";
-        if (["/", "/about", "/projects", "/who-is-kunal", "/services", "/contact", "/support"].includes(path)) {
+        if (["/", "/about", "/projects", "/who-is-kunal", "/services", "/contact"].includes(path)) {
             return path === "/" ? "/" : path + "/";
         }
         const service = path.match(/^\/services\/([a-z0-9-]+)$/);
@@ -35,7 +35,6 @@
         const detail = document.getElementById("detail");
         if (detail?.open) detail.close();
         if (path !== '/contact/') window.KB_CONTACT_PAGE?.close();
-        if (path !== '/support/') window.KB_SUPPORT?.close();
         if (screen?.classList.contains("kb-intro-running")) {
             document.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape",bubbles:true}));
         }
@@ -52,7 +51,6 @@
         if (!isPage && isOpen("kbInternalPages")) window.KB_PAGE?.close();
 
         if (path === "/") return;
-        if (path === '/support/') { await window.KB_SUPPORT?.open();return; }
         if (path === '/contact/') { await window.KB_CONTACT_PAGE?.open();return; }
         if (path === "/who-is-kunal/") {
             window.KB_IDENTITY?.open();

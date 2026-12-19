@@ -50,6 +50,20 @@
     },
 
     {
+        name: "OVER.",
+        category: "GROUP WALKIE-TALKIE",
+        image: "over-portrait.webp",
+        description: "A real-time Android group walkie-talkie with peer-to-peer voice, room codes and push-to-talk conversations.",
+        tags: ["Kotlin", "Jetpack Compose", "WebRTC", "MQTT"],
+        url: "https://over-website-qcj4s67rl-kunals-projects-63b105ac.vercel.app/index.html",
+        caseId: "over",
+        portrait: true,
+        x: 0,
+        y: 400,
+        rotation: -3
+    },
+
+    {
         name: "VERICRAFT",
         category: "DEVELOPER TOOLS",
         image: "vericraft.webp",
@@ -133,6 +147,7 @@ function createProjects() {
         const tile = document.createElement("article");
 
         tile.className = "tile";
+        if (project.portrait) tile.classList.add("featured-portrait");
         tile.dataset.index = index;
 
         tile.style.left = project.x + "px";

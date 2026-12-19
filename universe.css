@@ -32,6 +32,20 @@
 
 }
 
+.tile.featured-portrait {
+    width: 280px;
+    height: 470px;
+}
+
+.tile.featured-portrait .artwork {
+    width: 220px;
+    aspect-ratio: 9 / 16;
+}
+
+.tile.featured-portrait .artwork img {
+    object-fit: contain;
+}
+
 /* Cinematic center video */
 
 #kbVideoTile {

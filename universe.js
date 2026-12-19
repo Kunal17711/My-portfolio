@@ -33,11 +33,13 @@ window.KB_UNIVERSE_READY = (async () => {
 
         "JUSTUS": [610, 330],
 
+        "OVER.": [0, 400],
+
         "VERICRAFT": [-610, 440],
 
         "STRIDE": [0, -410],
 
-        "CAPTION STUDIO": [0, 410],
+        "CAPTION STUDIO": [-320, 410],
 
         "THE LAB": [1120, 0]
 
@@ -280,7 +282,7 @@ window.KB_UNIVERSE_READY = (async () => {
         (a,b) => a.distance - b.distance
     );
 
-    const visibleProjects = catalog.filter(project => project.id !== "justus");
+    const visibleProjects = catalog.filter(project => !["justus", "over"].includes(project.id));
 
     // =====================================
     // CREATE WEBSITE CARDS

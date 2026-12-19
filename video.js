@@ -19,13 +19,15 @@
 
         "HIRASHA AI": [-390, -350],
 
-        "GUPSHUP": [390, 245],
+        "JUSTUS": [390, 245],
+
+        "OVER.": [0, 400],
 
         "VERICRAFT": [-390, 370],
 
         "STRIDE": [0, -370],
 
-        "CAPTION STUDIO": [0, 370],
+        "CAPTION STUDIO": [-320, 410],
 
         "THE LAB": [820, 0]
 

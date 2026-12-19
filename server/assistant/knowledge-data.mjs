@@ -1039,7 +1039,7 @@ export default {
       "type": "project",
       "id": "justus",
       "name": "JustUs",
-      "description": "A private, zero-cloud peer-to-peer messaging app for two. JustUs is free and connects Android devices through encrypted WebRTC DataChannels, with local message queues and media sharing.",
+      "description": "Explore JustUs, a free peer-to-peer Android messaging app for two with offline queues, photo and video sharing, and private conversations.",
       "category": "Applications",
       "stack": [
         "Kotlin",
@@ -1058,7 +1058,7 @@ export default {
       "type": "project",
       "id": "over",
       "name": "Over.",
-      "description": "A real-time group push-to-talk app for Android. Over. connects phones for peer-to-peer voice conversations with room codes, QR joining and host approval.",
+      "description": "Over. is a flagship Android group walkie-talkie with real-time push-to-talk voice, QR room joining, host approval and background audio.",
       "category": "Applications",
       "stack": [
         "Kotlin",

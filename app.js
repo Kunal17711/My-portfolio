@@ -38,7 +38,7 @@
 
     {
         name: "JUSTUS",
-        category: "PRIVATE MESSAGING",
+        category: "FLAGSHIP / MESSAGING",
         image: "justus.webp",
         description: "A private, zero-cloud peer-to-peer messaging app for two on Android. Messages queue locally while a peer is offline and sync when the connection returns.",
         tags: ["Kotlin", "Jetpack Compose", "WebRTC"],
@@ -51,7 +51,7 @@
 
     {
         name: "OVER.",
-        category: "GROUP WALKIE-TALKIE",
+        category: "FLAGSHIP / WALKIE-TALKIE",
         image: "over-portrait.webp",
         description: "A real-time Android group walkie-talkie with peer-to-peer voice, room codes and push-to-talk conversations.",
         tags: ["Kotlin", "Jetpack Compose", "WebRTC", "MQTT"],

@@ -1234,8 +1234,8 @@ window.KB_PROJECTS = [
   {
     "id": "justus",
     "name": "JustUs",
-    "title": "JustUs — Private Peer-to-Peer Messaging for Android",
-    "description": "A private, zero-cloud peer-to-peer messaging app for two. JustUs is free and connects Android devices through encrypted WebRTC DataChannels, with local message queues and media sharing.",
+    "title": "JustUs — Private Android Messaging for Two",
+    "description": "Explore JustUs, a free peer-to-peer Android messaging app for two with offline queues, photo and video sharing, and private conversations.",
     "category": "Applications",
     "stack": [
       "Kotlin",
@@ -1256,8 +1256,8 @@ window.KB_PROJECTS = [
   {
     "id": "over",
     "name": "Over.",
-    "title": "Over. — Real-Time Android Group Walkie-Talkie",
-    "description": "A real-time group push-to-talk app for Android. Over. connects phones for peer-to-peer voice conversations with room codes, QR joining and host approval.",
+    "title": "Over. — Android Group Walkie-Talkie",
+    "description": "Over. is a flagship Android group walkie-talkie with real-time push-to-talk voice, QR room joining, host approval and background audio.",
     "category": "Applications",
     "stack": [
       "Kotlin",

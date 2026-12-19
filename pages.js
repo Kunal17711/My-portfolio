@@ -762,7 +762,9 @@
                 name: cleanTitle(project),
 
                 category:
-                    project.category || "Digital Project",
+                    ["justus", "over"].includes(project.id)
+                        ? "Best apps · Flagship Android"
+                        : project.category || "Digital Project",
 
                 description:
                     project.description ||

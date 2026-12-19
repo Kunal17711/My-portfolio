@@ -2070,7 +2070,7 @@ window.KB_CASES = [
   {
     "id": "justus",
     "name": "JustUs",
-    "description": "A private, zero-cloud peer-to-peer messaging app for two. JustUs is free and connects Android devices through encrypted WebRTC DataChannels, with local message queues and media sharing.",
+    "description": "Explore JustUs, a free peer-to-peer Android messaging app for two with offline queues, photo and video sharing, and private conversations.",
     "website": "https://just-us-five-pied.vercel.app/index.html",
     "stack": [
       "Kotlin",
@@ -2082,39 +2082,51 @@ window.KB_CASES = [
     "image": "assets/images/sites/justus.webp",
     "sections": [
       {
-        "heading": "Project overview",
+        "heading": "JustUs — one of my best Android apps",
         "paragraphs": [
-          "JustUs is a free Android messaging app for two people. It connects peers directly and keeps messages on their devices without accounts, phone numbers or a central message database. Current version: v1.2.5-stable."
+          "JustUs is my flagship private messaging app for two people. The free Android app brings direct peer-to-peer conversations, media sharing and offline message queues into one experience. The current release is v1.2.5-stable."
         ]
       },
       {
-        "heading": "Offline conversations",
+        "heading": "Private messaging without a central message database",
         "paragraphs": [
-          "A local outbox queues messages while the peer is offline and sends them in order when the connection returns."
+          "JustUs connects two Android devices directly through WebRTC DataChannels. Conversations use end-to-end encryption and remain on the devices. The experience does not require accounts or phone numbers."
         ]
       },
       {
-        "heading": "Presence and reconnect",
+        "heading": "Offline messages and automatic delivery",
         "paragraphs": [
-          "A three-second heartbeat and eight-second stale timeout help the app show online status. The app reconnects after restarts."
+          "When a peer goes offline, the local outbox holds new messages on the sender’s device. Once the connection returns, JustUs sends queued messages in the order they were written. This keeps a conversation moving even when one person temporarily loses connectivity."
         ]
       },
       {
-        "heading": "Rich messaging",
+        "heading": "Online presence and reconnecting",
         "paragraphs": [
-          "Photo and video cards show transfer progress. Reactions sync between devices, quoted replies can jump back to the original message, and deletion supports both local and shared conversations."
+          "A three-second heartbeat and an eight-second stale timeout help the app update presence. JustUs also reconnects after an app restart, so users can return to their conversation without manually rebuilding the session."
         ]
       },
       {
-        "heading": "Privacy and device storage",
+        "heading": "Photo and video conversations",
         "paragraphs": [
-          "The app uses AES-GCM end-to-end encryption over WebRTC DataChannels and Android Keystore for local encryption. A two-person room lock limits joins. Burn & Leave clears local data and notifies the peer."
+          "Photos and videos appear as inline cards in the chat. Transfer progress and loading animations show when media is still arriving, giving both people context while a file is shared."
         ]
       },
       {
-        "heading": "Android experience",
+        "heading": "Replies, reactions and message controls",
         "paragraphs": [
-          "Built with Kotlin and Jetpack Compose, with screen state preserved during rotation."
+          "Reactions sync between devices, and quoted replies can be tapped to return to the original message. Delete for Me removes a message locally, while Delete for Everyone supports removal across the conversation."
+        ]
+      },
+      {
+        "heading": "Two-person rooms and Burn & Leave",
+        "paragraphs": [
+          "A room lock keeps the conversation limited to two participants. JustUs uses Android Keystore for local encryption. Burn & Leave clears local data and notifies the other participant when someone exits."
+        ]
+      },
+      {
+        "heading": "Built for Android",
+        "paragraphs": [
+          "I built the interface with Kotlin and Jetpack Compose and used WebRTC for direct communication. Screen state persists during rotation, keeping the chat usable as the device changes orientation. Visit the JustUs website for the current app download."
         ]
       }
     ]
@@ -2122,7 +2134,7 @@ window.KB_CASES = [
   {
     "id": "over",
     "name": "Over.",
-    "description": "A real-time group push-to-talk app for Android. Over. connects phones for peer-to-peer voice conversations with room codes, QR joining and host approval.",
+    "description": "Over. is a flagship Android group walkie-talkie with real-time push-to-talk voice, QR room joining, host approval and background audio.",
     "website": "https://over-website-qcj4s67rl-kunals-projects-63b105ac.vercel.app/index.html",
     "stack": [
       "Kotlin",
@@ -2135,39 +2147,51 @@ window.KB_CASES = [
     "image": "assets/images/sites/over.webp",
     "sections": [
       {
-        "heading": "Project overview",
+        "heading": "Over. — one of my best Android apps",
         "paragraphs": [
-          "Over. is a group walkie-talkie for Android. It uses a WebRTC audio mesh for real-time push-to-talk voice between phones over an internet connection."
+          "Over. is my flagship group walkie-talkie for Android. It gives a group a push-to-talk voice experience over an internet connection, with direct WebRTC audio between phones and no cloud audio storage."
         ]
       },
       {
-        "heading": "Joining a room",
+        "heading": "Real-time group push-to-talk",
         "paragraphs": [
-          "Four-digit room codes and QR codes support joining. Hosts can approve or block each request before audio connects."
+          "Members hold the talk control to speak and listen to other members in the room. A WebRTC audio mesh connects participants directly, making Over. useful for groups that want a shared voice channel across locations with internet access."
         ]
       },
       {
-        "heading": "Voice and connectivity",
+        "heading": "Join rooms with a code or QR scan",
         "paragraphs": [
-          "The app uses public MQTT brokers for signaling and STUN/TURN services for connectivity. Android 12 and later use loudspeaker routing for voice playback."
+          "A room uses a four-digit code that can also be shared as a QR code. The Android app supports QR generation and scanning through Google Play Services Code Scanner and ZXing."
         ]
       },
       {
-        "heading": "Background audio",
+        "heading": "Host approval before joining",
         "paragraphs": [
-          "A foreground service and partial WakeLock keep incoming voice available while the screen is locked. Live speaking indicators show who is talking."
+          "The host can approve or block each join request before a participant connects to the room’s audio. This gives the group a clear decision point when someone new wants to join."
         ]
       },
       {
-        "heading": "Android controls",
+        "heading": "Voice playback and speaking indicators",
         "paragraphs": [
-          "The app includes a mute option for Do Not Disturb, local username storage and a signed, R8-optimized release APK."
+          "Live speaking indicators show who is talking. On Android 12 and later, the app routes voice through the loudspeaker. A mute control lets users silence the app when they need to focus."
         ]
       },
       {
-        "heading": "Technology stack",
+        "heading": "Listening with the screen locked",
         "paragraphs": [
-          "Kotlin, Jetpack Compose, WebRTC, MQTT, Android Foreground Service, ZXing, Google Play Services Code Scanner and ProGuard/R8."
+          "An Android foreground service and partial WakeLock support incoming voice while the screen is locked. The app also stores the chosen username locally for use across sessions."
+        ]
+      },
+      {
+        "heading": "How connectivity is arranged",
+        "paragraphs": [
+          "Over. uses public MQTT brokers for signaling and STUN/TURN services for connectivity. Voice travels through the WebRTC mesh, while the signaling and connectivity services help devices establish their connections."
+        ]
+      },
+      {
+        "heading": "Android technology and release",
+        "paragraphs": [
+          "I built Over. with Kotlin, Jetpack Compose, WebRTC and MQTT. The release uses ProGuard/R8 optimization and is distributed as a signed Android APK. Visit the project website for release information."
         ]
       }
     ]

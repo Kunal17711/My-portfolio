@@ -2066,6 +2066,111 @@ window.KB_CASES = [
     "sourceFiles": 41,
     "repositoryId": "thetruthbehindeverything",
     "image": "assets/images/sites/thetruthbehindeverything.webp"
+  },
+  {
+    "id": "justus",
+    "name": "JustUs",
+    "description": "A private, zero-cloud peer-to-peer messaging app for two. JustUs is free and connects Android devices through encrypted WebRTC DataChannels, with local message queues and media sharing.",
+    "website": "https://just-us-five-pied.vercel.app/index.html",
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "WebRTC",
+      "Android"
+    ],
+    "category": "Applications",
+    "image": "assets/images/sites/justus.webp",
+    "sections": [
+      {
+        "heading": "Project overview",
+        "paragraphs": [
+          "JustUs is a free Android messaging app for two people. It connects peers directly and keeps messages on their devices without accounts, phone numbers or a central message database. Current version: v1.2.5-stable."
+        ]
+      },
+      {
+        "heading": "Offline conversations",
+        "paragraphs": [
+          "A local outbox queues messages while the peer is offline and sends them in order when the connection returns."
+        ]
+      },
+      {
+        "heading": "Presence and reconnect",
+        "paragraphs": [
+          "A three-second heartbeat and eight-second stale timeout help the app show online status. The app reconnects after restarts."
+        ]
+      },
+      {
+        "heading": "Rich messaging",
+        "paragraphs": [
+          "Photo and video cards show transfer progress. Reactions sync between devices, quoted replies can jump back to the original message, and deletion supports both local and shared conversations."
+        ]
+      },
+      {
+        "heading": "Privacy and device storage",
+        "paragraphs": [
+          "The app uses AES-GCM end-to-end encryption over WebRTC DataChannels and Android Keystore for local encryption. A two-person room lock limits joins. Burn & Leave clears local data and notifies the peer."
+        ]
+      },
+      {
+        "heading": "Android experience",
+        "paragraphs": [
+          "Built with Kotlin and Jetpack Compose, with screen state preserved during rotation."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "over",
+    "name": "Over.",
+    "description": "A real-time group push-to-talk app for Android. Over. connects phones for peer-to-peer voice conversations with room codes, QR joining and host approval.",
+    "website": "https://over-website-qcj4s67rl-kunals-projects-63b105ac.vercel.app/index.html",
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "WebRTC",
+      "MQTT",
+      "Android"
+    ],
+    "category": "Applications",
+    "image": "assets/images/sites/over.webp",
+    "sections": [
+      {
+        "heading": "Project overview",
+        "paragraphs": [
+          "Over. is a group walkie-talkie for Android. It uses a WebRTC audio mesh for real-time push-to-talk voice between phones over an internet connection."
+        ]
+      },
+      {
+        "heading": "Joining a room",
+        "paragraphs": [
+          "Four-digit room codes and QR codes support joining. Hosts can approve or block each request before audio connects."
+        ]
+      },
+      {
+        "heading": "Voice and connectivity",
+        "paragraphs": [
+          "The app uses public MQTT brokers for signaling and STUN/TURN services for connectivity. Android 12 and later use loudspeaker routing for voice playback."
+        ]
+      },
+      {
+        "heading": "Background audio",
+        "paragraphs": [
+          "A foreground service and partial WakeLock keep incoming voice available while the screen is locked. Live speaking indicators show who is talking."
+        ]
+      },
+      {
+        "heading": "Android controls",
+        "paragraphs": [
+          "The app includes a mute option for Do Not Disturb, local username storage and a signed, R8-optimized release APK."
+        ]
+      },
+      {
+        "heading": "Technology stack",
+        "paragraphs": [
+          "Kotlin, Jetpack Compose, WebRTC, MQTT, Android Foreground Service, ZXing, Google Play Services Code Scanner and ProGuard/R8."
+        ]
+      }
+    ]
   }
 ];
 window.KB_STATS = {
@@ -2073,7 +2178,7 @@ window.KB_STATS = {
   "linesOfCode": 72077,
   "sourceFiles": 386,
   "auditedRepositories": 16,
-  "caseStudies": 28,
+  "caseStudies": 30,
   "draftCount": 13,
   "totalRepositories": 71,
   "totalLinesOfCode": 401737,

@@ -1036,6 +1036,45 @@ export default {
       "sourceFiles": 0
     },
     {
+      "type": "project",
+      "id": "justus",
+      "name": "JustUs",
+      "description": "A private, zero-cloud peer-to-peer messaging app for two. JustUs is free and connects Android devices through encrypted WebRTC DataChannels, with local message queues and media sharing.",
+      "category": "Applications",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "WebRTC",
+        "Android"
+      ],
+      "language": "Kotlin",
+      "route": "/projects/justus/",
+      "website": "https://just-us-five-pied.vercel.app/index.html",
+      "source": "",
+      "sourceLines": 0,
+      "sourceFiles": 0
+    },
+    {
+      "type": "project",
+      "id": "over",
+      "name": "Over.",
+      "description": "A real-time group push-to-talk app for Android. Over. connects phones for peer-to-peer voice conversations with room codes, QR joining and host approval.",
+      "category": "Applications",
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "WebRTC",
+        "MQTT",
+        "Android"
+      ],
+      "language": "Kotlin",
+      "route": "/projects/over/",
+      "website": "https://over-website-qcj4s67rl-kunals-projects-63b105ac.vercel.app/index.html",
+      "source": "",
+      "sourceLines": 0,
+      "sourceFiles": 0
+    },
+    {
       "type": "service",
       "id": "website-development",
       "name": "Website Development",
@@ -1143,13 +1182,6 @@ export default {
       "name": "Contact Kunal Builds",
       "description": "For project inquiries, share goals, required pages or screens, timelines and references. Email: kkunaall10@gmail.com.",
       "route": "/contact/"
-    },
-    {
-      "type": "support",
-      "id": "support",
-      "name": "Buy Me a Coffee — Support Kunal Builds",
-      "description": "The approved coffee support experience is at /support/ on heyitskunal.vercel.app. Voluntary support is for independent development, not physical coffee, charity or a tax-deductible donation. The page reports current checkout availability. Do not claim live payments are enabled; merchant activation, credentials and genuine test-mode verification are required before live activation. Payment and privacy queries: kkunaall10@gmail.com.",
-      "route": "/support/"
     }
   ]
 };

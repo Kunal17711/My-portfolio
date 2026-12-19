@@ -37,12 +37,13 @@
     },
 
     {
-        name: "GUPSHUP",
+        name: "JUSTUS",
         category: "PRIVATE MESSAGING",
-        image: "gupshup.webp",
-        description: "A privacy-focused messaging project exploring end-to-end encrypted communication and secure, minimal digital conversations.",
-        tags: ["Encryption", "Flutter", "Prototype"],
-        url: "",
+        image: "justus.webp",
+        description: "A private, zero-cloud peer-to-peer messaging app for two on Android. Messages queue locally while a peer is offline and sync when the connection returns.",
+        tags: ["Kotlin", "Jetpack Compose", "WebRTC"],
+        url: "https://just-us-five-pied.vercel.app/index.html",
+        caseId: "justus",
         x: 430,
         y: 240,
         rotation: 6
@@ -355,6 +356,12 @@ function showDetail(project) {
         link.href = project.url;
     } else {
         link.removeAttribute("href");
+    }
+
+    const caseLink = document.getElementById("kbDetailCaseLink");
+    if (caseLink) {
+        caseLink.hidden = !project.caseId;
+        if (project.caseId) caseLink.href = "/projects/" + encodeURIComponent(project.caseId) + "/";
     }
 
     if (!detail.open) {

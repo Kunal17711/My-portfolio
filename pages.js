@@ -741,6 +741,9 @@
 
             ) && searchable.includes(query);
 
+        }).sort((a, b) => {
+            const priority = {justus: 0, over: 1};
+            return (priority[a.id] ?? 2) - (priority[b.id] ?? 2);
         });
 
         const fragment =

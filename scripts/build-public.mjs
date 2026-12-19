@@ -14,17 +14,19 @@ if(destination!==path.join(root,'public')||!destination.startsWith(root+path.sep
 execFileSync(process.execPath,[path.join(root,'scripts/build-knowledge.mjs')],{stdio:'inherit'});
 fs.rmSync(destination,{recursive:true,force:true});
 fs.mkdirSync(destination,{recursive:true});
-const rootFiles=fs.readdirSync(root,{withFileTypes:true}).filter(item=>item.isFile()&&(
+const hiddenRootFiles=new Set(['support.css','support-launcher.css','support-launcher.js']);
+const rootFiles=fs.readdirSync(root,{withFileTypes:true}).filter(item=>item.isFile()&&!hiddenRootFiles.has(item.name)&&(
   ['index.html','404.html','robots.txt','sitemap.xml','pages-content.html','google3d850b3790bc6e81.html'].includes(item.name)||/\.(css|js)$/.test(item.name)
 ));
 for(const entry of rootFiles)fs.copyFileSync(path.join(root,entry.name),path.join(destination,entry.name));
-const staticFolders=['about','projects','services','who-is-kunal','contact','support'];
+const staticFolders=['about','projects','services','who-is-kunal','contact'];
 const safeAsset=/\.(?:avif|webp|png|jpe?g|svg|gif|ico|mp4|webm|mp3|ogg|wav|woff2?|ttf)$/i;
 function copyFolder(relative,filter){
   const source=path.join(root,relative);if(!fs.existsSync(source))return;
   for(const entry of fs.readdirSync(source,{withFileTypes:true})){
     if(entry.name.startsWith('.')||entry.isSymbolicLink())continue;
     const child=path.join(relative,entry.name);
+    if(child===path.join('assets','support')||child.startsWith(`${path.join('assets','support')}${path.sep}`)||child.endsWith(`${path.sep}support-page.js`))continue;
     if(entry.isDirectory()){copyFolder(child,filter);continue}
     if(!entry.isFile()||!filter(child))continue;
     const target=path.join(destination,child);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,child),target);

@@ -1230,5 +1230,50 @@ window.KB_PROJECTS = [
     "status": "imported",
     "sourceLines": 0,
     "sourceFiles": 0
+  },
+  {
+    "id": "justus",
+    "name": "JustUs",
+    "title": "JustUs — Private Peer-to-Peer Messaging for Android",
+    "description": "A private, zero-cloud peer-to-peer messaging app for two. JustUs is free and connects Android devices through encrypted WebRTC DataChannels, with local message queues and media sharing.",
+    "category": "Applications",
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "WebRTC",
+      "Android"
+    ],
+    "language": "Kotlin",
+    "website": "https://just-us-five-pied.vercel.app/index.html",
+    "source": "",
+    "image": "/assets/images/sites/justus.webp",
+    "thumbnail": "/assets/images/sites/justus.thumb.webp",
+    "caseId": "justus",
+    "status": "HTTP 200",
+    "sourceLines": 0,
+    "sourceFiles": 0
+  },
+  {
+    "id": "over",
+    "name": "Over.",
+    "title": "Over. — Real-Time Android Group Walkie-Talkie",
+    "description": "A real-time group push-to-talk app for Android. Over. connects phones for peer-to-peer voice conversations with room codes, QR joining and host approval.",
+    "category": "Applications",
+    "stack": [
+      "Kotlin",
+      "Jetpack Compose",
+      "WebRTC",
+      "MQTT",
+      "Android"
+    ],
+    "language": "Kotlin",
+    "website": "https://over-website-qcj4s67rl-kunals-projects-63b105ac.vercel.app/index.html",
+    "source": "",
+    "image": "/assets/images/sites/over.webp",
+    "thumbnail": "/assets/images/sites/over.thumb.webp",
+    "caseId": "over",
+    "status": "Vercel sign-in required",
+    "sourceLines": 0,
+    "sourceFiles": 0
   }
 ];

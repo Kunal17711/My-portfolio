@@ -31,7 +31,7 @@ window.KB_UNIVERSE_READY = (async () => {
 
         "HIRASHA AI": [-610, -440],
 
-        "GUPSHUP": [610, 330],
+        "JUSTUS": [610, 330],
 
         "VERICRAFT": [-610, 440],
 
@@ -280,7 +280,7 @@ window.KB_UNIVERSE_READY = (async () => {
         (a,b) => a.distance - b.distance
     );
 
-    const visibleProjects = catalog;
+    const visibleProjects = catalog.filter(project => project.id !== "justus");
 
     // =====================================
     // CREATE WEBSITE CARDS
